@@ -7,7 +7,7 @@ turn raw signals (chats, logs, traces) into candidate work items.
 
 - Status: alpha — 0.1.0
 - Requirements: Node.js ≥ 22
-- License: Apache-2.0
+- License: MIT
 
 ## Install
 
