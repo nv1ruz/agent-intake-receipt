@@ -71,7 +71,7 @@ import {
   verifyAgentIntakeReceiptIntegrity,
   withAgentIntakeReceiptContentHash,
   type AgentIntakeReceipt,
-} from '@nv1/agent-intake-receipt';
+} from '@nv1ruz/agent-intake-receipt';
 
 const result = validateAgentIntakeReceipt(input);
 if (!result.ok) {

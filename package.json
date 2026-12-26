@@ -1,5 +1,5 @@
 {
-  "name": "@nv1/agent-intake-receipt",
+  "name": "@nv1ruz/agent-intake-receipt",
   "version": "0.1.0",
   "description": "Account-free Agent Intake Receipt (AIR) contract (v0.1), types, deterministic validator, and offline verifier.",
   "license": "Apache-2.0",
