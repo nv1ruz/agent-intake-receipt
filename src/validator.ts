@@ -74,6 +74,18 @@ function schemaIssue(error: ErrorObject): AgentIntakeReceiptValidationIssue {
       message: 'Additional property is not allowed.',
     };
   }
+  // AJV reports propertyNames violations as the inner keyword with the member
+  // name on the error's non-standard `propertyName` field.
+  const propertyName =
+    (error as unknown as { propertyName?: unknown }).propertyName ??
+    (error.params as { propertyName?: unknown }).propertyName;
+  if (typeof propertyName === 'string') {
+    return {
+      path: `${base}/${pointerEscape(propertyName)}`,
+      code: 'schema.property_names',
+      message: 'Property name does not match the required pattern.',
+    };
+  }
   return {
     path: base,
     code: `schema.${error.keyword}`,

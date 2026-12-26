@@ -196,13 +196,18 @@ export async function verifyAgentIntakeReceiptIntegrity(
           ...(signature?.attests ? { attests: signature.attests } : {}),
         };
 
+        const isObjectSignature = signature !== null && typeof signature === 'object';
         const supportedProfile =
-          signature?.algorithm === 'ed25519' && signature?.encoding === 'base64url';
+          isObjectSignature &&
+          signature.algorithm === 'ed25519' &&
+          signature.encoding === 'base64url';
         const signatureBytes = supportedProfile
-          ? decodeAgentIntakeSignatureValue(signature?.value)
+          ? decodeAgentIntakeSignatureValue(signature.value)
           : null;
 
-        if (!supportedProfile) {
+        if (!isObjectSignature) {
+          report.cryptographic_state = 'malformed';
+        } else if (!supportedProfile) {
           report.cryptographic_state = 'unsupported';
         } else if (signatureBytes === null || declared === undefined || declaredHex === null) {
           report.cryptographic_state = 'malformed';

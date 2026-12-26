@@ -92,6 +92,13 @@ describe('signature verification', () => {
     expect(report.signatures[0].cryptographic_state).toBe('malformed');
   });
 
+  it('reports malformed for a signature entry that is not an object', async () => {
+    const tampered = clone(fixture('discord-report.signed')) as any;
+    tampered.integrity.signatures = ['not-a-signature'];
+    const report = await verifyAgentIntakeReceiptIntegrity(tampered);
+    expect(report.signatures[0].cryptographic_state).toBe('malformed');
+  });
+
   it('reports unsupported for a signature profile it does not know', async () => {
     const tampered = clone(fixture('discord-report.signed')) as any;
     tampered.integrity.signatures[0].algorithm = 'rsa';

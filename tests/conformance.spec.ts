@@ -171,3 +171,41 @@ describe('Agent Intake Receipt v0.1 conformance: input guards and raw parsing', 
     );
   });
 });
+
+describe('Agent Intake Receipt v0.1 conformance: extensions and issue bounds', () => {
+  it('accepts dotted namespaced extensions and rejects unprefixed keys', () => {
+    const receipt = fixture('noise-message');
+    const withExtension = { ...receipt, extensions: { 'org.example.triage/v1': { lane: 'soporte' } } };
+    expect(validateAgentIntakeReceipt(withExtension).ok).toBe(true);
+
+    const bad = { ...receipt, extensions: { triage: { lane: 'soporte' } } };
+    const result = validateAgentIntakeReceipt(bad);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.issues).toEqual([
+      {
+        path: '/extensions/triage',
+        code: 'schema.property_names',
+        message: 'Property name does not match the required pattern.',
+      },
+    ]);
+  });
+
+  it('caps reported semantic issues at 100 and reports the full count', () => {
+    const receipt = fixture('noise-message');
+    receipt.verification.evidence_ids = Array.from(
+      { length: 101 },
+      (_, index) => `ev-missing-${index}`
+    );
+    const result = validateAgentIntakeReceipt(receipt);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.issue_count).toBe(101);
+    expect(result.issues_truncated).toBe(true);
+    expect(result.issues).toHaveLength(100);
+    expect(result.issues[0].path).toBe('/verification/evidence_ids/0');
+    expect(result.issues.every((issue) => issue.code === 'semantic.unresolved_evidence_ref')).toBe(
+      true
+    );
+  });
+});

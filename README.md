@@ -83,7 +83,7 @@ const portable = await withAgentIntakeReceiptContentHash(receipt);
 const digest = await hashAgentIntakeReceiptContent(portable);
 
 // Verify content equality and cryptographic validity as separate states.
-const report = await verifyAgentIntakeReceiptIntegrity(signedReceipt, {
+const report = await verifyAgentIntakeReceiptIntegrity(portable, {
   resolve_public_key: createAgentIntakeKeyResolver({ keys: yourJwks }),
 });
 ```
@@ -122,7 +122,8 @@ before `JSON.parse` can collapse them.
   material, never for production receipts
 
 `npm run build:vectors` rebuilds the signed fixture, the negative fixtures, and
-the conformance vectors from the SDK.
+the conformance vectors from the SDK. The script runs on Node's native
+TypeScript type stripping (Node 24+, or Node 22.18+).
 
 ## Development
 

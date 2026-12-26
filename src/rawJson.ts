@@ -1,5 +1,8 @@
 import { AGENT_INTAKE_RECEIPT_MAX_INPUT_DEPTH } from './types.ts';
 
+const PRIMITIVE =
+  /(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/uy;
+
 function pointerSegment(value: string): string {
   return value.replaceAll('~', '~0').replaceAll('/', '~1');
 }
@@ -122,12 +125,10 @@ export function assertAgentIntakeReceiptJsonHasUniqueMembers(
       fail();
     }
 
-    const primitive =
-      /^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/u.exec(
-        source.slice(index)
-      )?.[0];
-    if (primitive === undefined) return fail();
-    index += primitive.length;
+    PRIMITIVE.lastIndex = index;
+    const primitive = PRIMITIVE.exec(source);
+    if (primitive === null) return fail();
+    index = PRIMITIVE.lastIndex;
   };
 
   skipWhitespace();
