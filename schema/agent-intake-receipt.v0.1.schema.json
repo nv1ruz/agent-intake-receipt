@@ -1,0 +1,744 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-intake-receipt.dev/schema/v0.1/agent-intake-receipt.schema.json",
+  "title": "Agent Intake Receipt v0.1",
+  "description": "Account-free interchange contract for recording how an observed problem was detected, classified, investigated, and proposed (or not) as a work item.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "intent",
+    "actor",
+    "authority",
+    "claim",
+    "evidence",
+    "actions",
+    "investigation",
+    "outcome",
+    "verification",
+    "cost",
+    "lineage",
+    "human_interventions",
+    "timestamps"
+  ],
+  "properties": {
+    "schema_version": { "const": "agent-intake-receipt/v0.1" },
+    "receipt_id": { "$ref": "#/$defs/id" },
+    "intent": { "$ref": "#/$defs/intent" },
+    "actor": { "$ref": "#/$defs/actor" },
+    "authority": { "$ref": "#/$defs/authority" },
+    "claim": { "$ref": "#/$defs/claim" },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/evidence" }
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "investigation": { "$ref": "#/$defs/investigation" },
+    "outcome": { "$ref": "#/$defs/outcome" },
+    "verification": { "$ref": "#/$defs/verification" },
+    "cost": { "$ref": "#/$defs/cost" },
+    "lineage": { "$ref": "#/$defs/lineage" },
+    "human_interventions": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/human_intervention" }
+    },
+    "timestamps": { "$ref": "#/$defs/timestamps" },
+    "integrity": { "$ref": "#/$defs/integrity" },
+    "extensions": { "$ref": "#/$defs/extensions" },
+    "provenance": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/provenance_entry" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "\\S"
+    },
+    "short_string": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "\\S"
+    },
+    "long_string": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "pattern": "\\S"
+    },
+    "json_object": { "type": "object" },
+    "non_negative": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "safe_integer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Producer confidence in [0, 1]. Absent means the producer makes no claim."
+    },
+    "digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "$ref": "#/$defs/short_string", "description": "Digest algorithm such as sha256, sha512, or blake3." },
+        "value": { "type": "string", "minLength": 1, "maxLength": 8192 },
+        "encoding": { "type": "string", "enum": ["hex", "base64", "base64url"] }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/short_string" },
+        "version": { "$ref": "#/$defs/short_string" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "name"],
+      "properties": {
+        "provider": { "$ref": "#/$defs/short_string" },
+        "name": { "$ref": "#/$defs/short_string" },
+        "version": { "$ref": "#/$defs/short_string" },
+        "family": { "$ref": "#/$defs/short_string" }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "enum": ["agent", "service", "human", "team", "system", "other"] },
+        "id": { "$ref": "#/$defs/id" },
+        "display_name": { "$ref": "#/$defs/short_string" },
+        "runtime": { "$ref": "#/$defs/runtime" },
+        "model": { "$ref": "#/$defs/model" },
+        "external_refs": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/external_reference" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "external_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "type", "id"],
+      "properties": {
+        "system": { "$ref": "#/$defs/short_string", "description": "Owning namespace or protocol, for example discord, email, sentry, opentelemetry, github, git, or a vendor-defined system." },
+        "type": { "$ref": "#/$defs/short_string" },
+        "id": { "$ref": "#/$defs/id" },
+        "uri": { "type": "string", "minLength": 1, "maxLength": 8192, "format": "uri-reference" },
+        "version": { "$ref": "#/$defs/short_string" },
+        "digest": { "$ref": "#/$defs/digest" },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "money_limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "amount"],
+      "properties": {
+        "currency": { "type": "string", "minLength": 3, "maxLength": 12, "pattern": "^[A-Z][A-Z0-9_-]+$" },
+        "amount": { "$ref": "#/$defs/non_negative" }
+      }
+    },
+    "authority_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actions", "resources"],
+      "properties": {
+        "actions": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/short_string" }
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/external_reference" }
+        },
+        "systems": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/short_string" }
+        },
+        "spend_limit": { "$ref": "#/$defs/money_limit" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "approver", "occurred_at"],
+      "properties": {
+        "status": { "type": "string", "enum": ["requested", "granted", "denied", "revoked", "expired"] },
+        "approver": { "$ref": "#/$defs/actor" },
+        "scope": { "$ref": "#/$defs/long_string" },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "ref": { "$ref": "#/$defs/external_reference" }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "status", "scope"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["explicit", "delegated", "inherited", "policy", "none", "unknown"] },
+        "status": { "type": "string", "enum": ["granted", "restricted", "denied", "expired", "unknown"] },
+        "scope": { "$ref": "#/$defs/authority_scope" },
+        "delegated_by": { "$ref": "#/$defs/actor" },
+        "authorization_ref": { "$ref": "#/$defs/external_reference" },
+        "approvals": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/approval" }
+        },
+        "constraints": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/long_string" }
+        },
+        "valid_from": { "type": "string", "format": "date-time" },
+        "valid_until": { "type": "string", "format": "date-time" },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "intent_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project": { "$ref": "#/$defs/external_reference" },
+        "sources": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/external_reference" }
+        },
+        "window": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "string", "format": "date-time" },
+            "to": { "type": "string", "format": "date-time" }
+          }
+        },
+        "note": { "$ref": "#/$defs/long_string" },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary"],
+      "properties": {
+        "summary": { "$ref": "#/$defs/long_string" },
+        "objective": { "$ref": "#/$defs/long_string" },
+        "scope": { "$ref": "#/$defs/intent_scope" },
+        "constraints": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/long_string" }
+        },
+        "request_ref": { "$ref": "#/$defs/external_reference" },
+        "consequential": {
+          "type": "boolean",
+          "description": "Defaults to true. Set false only for intake whose results have no consequences for anyone else; then a self-check can support the grounded claim level."
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "claim_class": {
+      "type": "string",
+      "enum": ["bug", "feature", "question", "docs_gap", "incident"],
+      "description": "Closed vocabulary. Producer-specific sub-classes belong in namespaced extensions."
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "class"],
+      "properties": {
+        "statement": { "$ref": "#/$defs/long_string", "description": "The extracted claim in one sentence: what is wrong, missing, or wanted." },
+        "class": { "$ref": "#/$defs/claim_class" },
+        "reported_as": { "$ref": "#/$defs/long_string", "description": "The claim in the reporter's own words, when the wording matters." },
+        "component": { "$ref": "#/$defs/short_string" },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "evidence_origin": {
+      "type": "string",
+      "enum": ["system_of_record", "human_attestation", "producer_inference"],
+      "description": "system_of_record: recorded by a system that holds the fact (runtime log, trace, API response, repo state). human_attestation: a person described it; quote cited. producer_inference: the producer inferred it; no one reported it."
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "origin", "summary", "observed_at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "$ref": "#/$defs/short_string" },
+        "origin": { "$ref": "#/$defs/evidence_origin" },
+        "summary": { "$ref": "#/$defs/long_string" },
+        "ref": { "$ref": "#/$defs/external_reference" },
+        "excerpt": { "$ref": "#/$defs/long_string" },
+        "digest": { "$ref": "#/$defs/digest" },
+        "author": { "$ref": "#/$defs/actor" },
+        "observed_at": { "type": "string", "format": "date-time" },
+        "supports": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/short_string" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "coverage": {
+      "type": "string",
+      "enum": ["enforced", "observed_only", "outside_coverage"],
+      "description": "enforced: passed through a control point that could have blocked it and recorded it; observed_only: recorded by a system other than the actor that could not block it; outside_coverage: known only from the actor's own report."
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "summary", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "$ref": "#/$defs/short_string" },
+        "summary": { "$ref": "#/$defs/long_string" },
+        "status": { "type": "string", "enum": ["planned", "running", "completed", "failed", "skipped", "blocked"] },
+        "system": { "$ref": "#/$defs/short_string" },
+        "tool_ref": { "$ref": "#/$defs/external_reference" },
+        "target_refs": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/external_reference" }
+        },
+        "started_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" },
+        "coverage": { "$ref": "#/$defs/coverage" },
+        "error": { "$ref": "#/$defs/long_string" },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "note"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/external_reference", "description": "A reference into the system of record, for example { system: 'git', type: 'file', id: 'src/reports/pdf.ts' }." },
+        "note": { "$ref": "#/$defs/long_string" },
+        "symbol": { "$ref": "#/$defs/short_string" },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "related_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "relationship"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/external_reference" },
+        "relationship": { "type": "string", "enum": ["duplicate_of", "same_as", "supersedes", "superseded_by", "related"] },
+        "note": { "$ref": "#/$defs/long_string" }
+      }
+    },
+    "investigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "findings", "related"],
+      "properties": {
+        "verdict": { "type": "string", "enum": ["located", "absent", "unclear"] },
+        "summary": { "$ref": "#/$defs/long_string" },
+        "findings": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/finding" }
+        },
+        "related": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/related_item" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "claim_level": {
+      "type": "string",
+      "enum": ["asserted", "cited", "corroborated", "grounded", "accepted", "ticketed"],
+      "description": "Ordered from weakest to strongest: asserted < cited < corroborated < grounded < accepted < ticketed. Claiming a level claims every level below it, and the validator requires the supporting fields of every level up to and including the claimed one."
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "$ref": "#/$defs/long_string" },
+        "source": { "type": "string", "enum": ["requested", "proposed", "policy", "inferred"] }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "summary"],
+      "properties": {
+        "title": { "$ref": "#/$defs/short_string" },
+        "summary": { "$ref": "#/$defs/long_string" },
+        "criteria": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/criterion" }
+        },
+        "missing": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/long_string" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "changes_requested"] },
+        "actor": { "$ref": "#/$defs/actor" },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "notes": { "$ref": "#/$defs/long_string" },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "ticket_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "created_at"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/external_reference" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "created_by": { "$ref": "#/$defs/actor" }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disposition", "summary"],
+      "properties": {
+        "disposition": { "type": "string", "enum": ["candidate", "duplicate", "noise", "insufficient"] },
+        "summary": { "$ref": "#/$defs/long_string" },
+        "claim_level": { "$ref": "#/$defs/claim_level" },
+        "candidate": { "$ref": "#/$defs/candidate" },
+        "acceptance": { "$ref": "#/$defs/acceptance" },
+        "ticket": { "$ref": "#/$defs/ticket_ref" },
+        "missing": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/long_string" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "check_verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor", "evidence_source"],
+      "description": "Who or what produced this check verdict, and where its evidence came from.",
+      "properties": {
+        "actor": { "$ref": "#/$defs/actor", "description": "Verifier identity. Compared by type and id with the receipt actor." },
+        "model_family": { "$ref": "#/$defs/short_string" },
+        "evidence_source": {
+          "type": "string",
+          "enum": ["system_of_record", "independent_execution", "actor_supplied", "human_judgment", "other"],
+          "description": "system_of_record: read directly from the system that holds the result; independent_execution: the verifier re-ran or re-derived it; actor_supplied: artifacts handed over by the actor; human_judgment: a person looked; other."
+        }
+      }
+    },
+    "verification_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "evidence_ids"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/short_string" },
+        "status": { "type": "string", "enum": ["passed", "failed", "skipped", "inconclusive"] },
+        "method": { "$ref": "#/$defs/long_string" },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "details": { "$ref": "#/$defs/long_string" },
+        "verifier": { "$ref": "#/$defs/check_verifier" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "checks", "evidence_ids"],
+      "properties": {
+        "status": { "type": "string", "enum": ["unverified", "passed", "failed", "partial", "inconclusive"] },
+        "method": { "$ref": "#/$defs/long_string" },
+        "verifier": { "$ref": "#/$defs/actor" },
+        "checks": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/verification_check" }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "verified_at": { "type": "string", "format": "date-time" },
+        "notes": { "$ref": "#/$defs/long_string" },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "cost_component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "amount"],
+      "properties": {
+        "category": { "$ref": "#/$defs/short_string" },
+        "amount": { "$ref": "#/$defs/non_negative" },
+        "description": { "$ref": "#/$defs/long_string" }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "quantity", "unit"],
+      "properties": {
+        "name": { "$ref": "#/$defs/short_string" },
+        "quantity": { "$ref": "#/$defs/non_negative" },
+        "unit": { "$ref": "#/$defs/short_string" },
+        "cost": { "$ref": "#/$defs/non_negative" }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "total"],
+      "properties": {
+        "currency": { "type": "string", "minLength": 3, "maxLength": 12, "pattern": "^[A-Z][A-Z0-9_-]+$" },
+        "total": { "$ref": "#/$defs/non_negative" },
+        "components": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/cost_component" }
+        },
+        "usage": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/usage" }
+        },
+        "human_minutes": { "$ref": "#/$defs/non_negative" },
+        "estimated": { "type": "boolean" },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "feed_commitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feed_id", "algorithm", "root"],
+      "description": "A commitment to the exact source records this receipt was produced from, without carrying them. See docs/v0.1.md for the air-feed-merkle/v1 construction.",
+      "properties": {
+        "feed_id": { "$ref": "#/$defs/id" },
+        "algorithm": { "const": "sha256" },
+        "root": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Lowercase hex SHA-256 Merkle root." },
+        "construction": { "const": "air-feed-merkle/v1", "description": "How root was computed. Absent means air-feed-merkle/v1." },
+        "record_count": { "$ref": "#/$defs/safe_integer" },
+        "feed_ref": { "$ref": "#/$defs/external_reference", "description": "Where the committed records can be fetched, in the producer namespace." },
+        "committed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "lineage_edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationship", "ref"],
+      "properties": {
+        "relationship": { "$ref": "#/$defs/short_string", "description": "Producer-defined. Recommended vocabulary: produced_from, continues, retries, supersedes, resurfaced, duplicate_of, same_effort, trace." },
+        "ref": { "$ref": "#/$defs/external_reference" },
+        "confidence": { "$ref": "#/$defs/confidence" }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent_receipt_refs", "references"],
+      "properties": {
+        "run_ref": { "$ref": "#/$defs/external_reference" },
+        "parent_receipt_refs": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/external_reference" }
+        },
+        "references": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/lineage_edge" }
+        },
+        "feed_commitments": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/feed_commitment" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "human_intervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "actor", "summary", "occurred_at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "type": "string", "enum": ["approval", "rejection", "correction", "input", "review", "escalation", "override", "other"] },
+        "actor": { "$ref": "#/$defs/actor" },
+        "summary": { "$ref": "#/$defs/long_string" },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "refs": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/external_reference" }
+        },
+        "metadata": { "$ref": "#/$defs/json_object" }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "completed_at", "issued_at"],
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" },
+        "issued_at": { "type": "string", "format": "date-time" },
+        "duration_ms": { "$ref": "#/$defs/safe_integer" }
+      }
+    },
+    "provenance_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "basis"],
+      "description": "How one value in this receipt was established. path is an RFC 6901 JSON Pointer into the receipt.",
+      "properties": {
+        "path": { "type": "string", "maxLength": 512, "pattern": "^(/([^~/]|~[01])*)*$" },
+        "basis": { "type": "string", "enum": ["observed", "declared", "inferred", "human"], "description": "observed: read from the system of record; declared: stated by the producer; inferred: derived by the producer; human: decided by a person." },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "method": { "$ref": "#/$defs/short_string" },
+        "by": { "$ref": "#/$defs/actor" },
+        "at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "content_hash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "enum": ["sha-256", "sha256"] },
+        "value": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "encoding": { "type": "string", "enum": ["hex", "base64", "base64url"] }
+      },
+      "oneOf": [
+        {
+          "not": { "required": ["encoding"] },
+          "properties": { "value": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" } }
+        },
+        {
+          "required": ["encoding"],
+          "properties": { "encoding": { "const": "hex" }, "value": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" } }
+        },
+        {
+          "required": ["encoding"],
+          "properties": { "encoding": { "const": "base64" }, "value": { "type": "string", "pattern": "^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$" } }
+        },
+        {
+          "required": ["encoding"],
+          "properties": { "encoding": { "const": "base64url" }, "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$" } }
+        }
+      ]
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "encoding", "value", "key_id"],
+      "properties": {
+        "algorithm": { "const": "ed25519" },
+        "encoding": { "const": "base64url" },
+        "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$", "description": "An unpadded canonical base64url encoding of the 64-byte Ed25519 signature." },
+        "key_id": { "$ref": "#/$defs/id" },
+        "signer": { "$ref": "#/$defs/actor" },
+        "signed_at": { "type": "string", "format": "date-time" },
+        "attests": {
+          "type": "string",
+          "enum": ["ingested", "observed"],
+          "description": "Protected: part of the signed payload. ingested: the signer received exactly these bytes (custody and integrity), not an endorsement of the claims. observed: the signer itself observed or recorded the facts the receipt states. Absent: no statement."
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content_hash"],
+      "properties": {
+        "content_hash": { "$ref": "#/$defs/content_hash", "description": "Digest of RFC 8785 canonical JSON for this receipt with the integrity property omitted." },
+        "signatures": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "description": "Ed25519 signatures over the domain-separated agent-intake-receipt-signature/v0.1 canonical payload. Key resolution and signer trust are consumer policy.",
+          "items": { "$ref": "#/$defs/signature" }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9._-]*\\.[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$"
+      }
+    }
+  }
+}

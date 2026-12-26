@@ -1,0 +1,116 @@
+{
+  "schema_version": "agent-intake-receipt/v0.1",
+  "receipt_id": "air-2026-03-10-0004",
+  "intent": {
+    "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
+    "scope": {
+      "project": { "system": "git", "type": "repository", "id": "nv1-ai" },
+      "sources": [{ "system": "discord", "type": "channel", "id": "soporte" }],
+      "window": { "from": "2026-03-09T00:00:00Z", "to": "2026-03-10T00:00:00Z" }
+    }
+  },
+  "actor": {
+    "type": "agent",
+    "id": "intake-job@0.1",
+    "runtime": { "name": "intake-job", "version": "0.1.0" },
+    "model": { "provider": "deepseek", "name": "deepseek-chat", "family": "deepseek" }
+  },
+  "authority": {
+    "mode": "explicit",
+    "status": "granted",
+    "scope": {
+      "actions": ["read_sources", "read_repository", "propose_work_item"],
+      "resources": [{ "system": "git", "type": "repository", "id": "nv1-ai" }]
+    }
+  },
+  "claim": {
+    "statement": "The CSV export also drops dates for reports without a period filter.",
+    "class": "bug",
+    "reported_as": "y en el csv tambien me aparecen vacias si no pongo periodo",
+    "component": "reports"
+  },
+  "evidence": [
+    {
+      "id": "ev-discord-1",
+      "kind": "source_record",
+      "origin": "human_attestation",
+      "summary": "Message reporting the CSV date column when no period filter is chosen.",
+      "ref": { "system": "discord", "type": "message", "id": "1180000000000000021" },
+      "excerpt": "y en el csv tambien me aparecen vacias si no pongo periodo",
+      "author": { "type": "human", "id": "discord:5522" },
+      "observed_at": "2026-03-09T17:05:00Z"
+    },
+    {
+      "id": "ev-code-1",
+      "kind": "code_reference",
+      "origin": "system_of_record",
+      "summary": "The CSV exporter formats the date only when a period filter is present.",
+      "ref": { "system": "git", "type": "file", "id": "src/reports/csv.ts", "version": "a1b2c3d4" },
+      "observed_at": "2026-03-10T02:01:20Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "act-search",
+      "type": "search_code",
+      "summary": "Located the CSV exporter and compared it with the cited issue.",
+      "status": "completed",
+      "system": "git",
+      "started_at": "2026-03-10T02:00:40Z",
+      "completed_at": "2026-03-10T02:01:20Z",
+      "coverage": "observed_only",
+      "evidence_ids": ["ev-code-1"]
+    }
+  ],
+  "investigation": {
+    "verdict": "located",
+    "summary": "The symptom matches an item already tracked.",
+    "findings": [
+      {
+        "ref": { "system": "git", "type": "file", "id": "src/reports/csv.ts", "version": "a1b2c3d4" },
+        "note": "Date is only formatted inside the period-filter branch.",
+        "symbol": "renderCsvReport",
+        "evidence_ids": ["ev-code-1"]
+      }
+    ],
+    "related": [
+      {
+        "ref": { "system": "github", "type": "issue", "id": "147" },
+        "relationship": "duplicate_of",
+        "note": "Open issue 147 covers the same missing dates without a period filter."
+      }
+    ]
+  },
+  "outcome": {
+    "disposition": "duplicate",
+    "summary": "Same defect as open issue 147; the message is added there as corroboration."
+  },
+  "verification": {
+    "status": "unverified",
+    "method": "No checks are performed for duplicate dispositions.",
+    "checks": [],
+    "evidence_ids": []
+  },
+  "cost": {
+    "currency": "USD",
+    "total": 0.004,
+    "usage": [{ "name": "tokens", "quantity": 1500, "unit": "tokens", "cost": 0.004 }]
+  },
+  "lineage": {
+    "run_ref": { "system": "nv1-intake", "type": "run", "id": "2026-03-10" },
+    "parent_receipt_refs": [],
+    "references": [
+      {
+        "relationship": "duplicate_of",
+        "ref": { "system": "github", "type": "issue", "id": "147" }
+      }
+    ]
+  },
+  "human_interventions": [],
+  "timestamps": {
+    "started_at": "2026-03-10T02:00:30Z",
+    "completed_at": "2026-03-10T02:01:40Z",
+    "issued_at": "2026-03-10T02:01:45Z",
+    "duration_ms": 70000
+  }
+}

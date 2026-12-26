@@ -1,0 +1,50 @@
+{
+  "name": "@nv1/agent-intake-receipt",
+  "version": "0.1.0",
+  "description": "Account-free Agent Intake Receipt (AIR) contract (v0.1), types, deterministic validator, and offline verifier.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/src/index.js",
+  "module": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "air-verify": "dist/src/bin.js"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "schema",
+    "fixtures",
+    "conformance",
+    "docs",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./schema": "./schema/agent-intake-receipt.v0.1.schema.json",
+    "./fixtures/*": "./fixtures/*",
+    "./conformance/*": "./conformance/*"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "build:vectors": "node scripts/build-conformance-vectors.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

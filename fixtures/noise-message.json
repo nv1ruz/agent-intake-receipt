@@ -1,0 +1,91 @@
+{
+  "schema_version": "agent-intake-receipt/v0.1",
+  "receipt_id": "air-2026-03-10-0003",
+  "intent": {
+    "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
+    "scope": {
+      "project": { "system": "git", "type": "repository", "id": "nv1-ai" },
+      "sources": [{ "system": "discord", "type": "channel", "id": "soporte" }],
+      "window": { "from": "2026-03-09T00:00:00Z", "to": "2026-03-10T00:00:00Z" }
+    }
+  },
+  "actor": {
+    "type": "agent",
+    "id": "intake-job@0.1",
+    "runtime": { "name": "intake-job", "version": "0.1.0" },
+    "model": { "provider": "deepseek", "name": "deepseek-chat", "family": "deepseek" }
+  },
+  "authority": {
+    "mode": "explicit",
+    "status": "granted",
+    "scope": {
+      "actions": ["read_sources", "read_repository", "propose_work_item"],
+      "resources": [{ "system": "git", "type": "repository", "id": "nv1-ai" }]
+    }
+  },
+  "claim": {
+    "statement": "A user asked how to export a report to PDF.",
+    "class": "question",
+    "reported_as": "che, como exporto un reporte a PDF?"
+  },
+  "evidence": [
+    {
+      "id": "ev-discord-1",
+      "kind": "source_record",
+      "origin": "human_attestation",
+      "summary": "Usage question in #soporte, answered by another member in the same thread.",
+      "ref": { "system": "discord", "type": "message", "id": "1180000000000000010" },
+      "excerpt": "che, como exporto un reporte a PDF?",
+      "author": { "type": "human", "id": "discord:4711" },
+      "observed_at": "2026-03-09T16:40:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "act-classify",
+      "type": "classify",
+      "summary": "Classified the unit as a usage question already answered in the thread.",
+      "status": "completed",
+      "started_at": "2026-03-10T02:00:30Z",
+      "completed_at": "2026-03-10T02:00:45Z"
+    }
+  ],
+  "investigation": {
+    "verdict": "unclear",
+    "summary": "Not investigated: the question was answered in the thread and implies no defect.",
+    "findings": [],
+    "related": []
+  },
+  "outcome": {
+    "disposition": "noise",
+    "summary": "Usage question answered in the thread; no work item warranted."
+  },
+  "verification": {
+    "status": "unverified",
+    "method": "No checks are performed for noise dispositions.",
+    "checks": [],
+    "evidence_ids": ["ev-discord-1"]
+  },
+  "cost": {
+    "currency": "USD",
+    "total": 0.002,
+    "usage": [{ "name": "tokens", "quantity": 700, "unit": "tokens", "cost": 0.002 }]
+  },
+  "lineage": {
+    "run_ref": { "system": "nv1-intake", "type": "run", "id": "2026-03-10" },
+    "parent_receipt_refs": [],
+    "references": [
+      {
+        "relationship": "produced_from",
+        "ref": { "system": "discord", "type": "channel", "id": "soporte" }
+      }
+    ]
+  },
+  "human_interventions": [],
+  "timestamps": {
+    "started_at": "2026-03-10T02:00:00Z",
+    "completed_at": "2026-03-10T02:01:00Z",
+    "issued_at": "2026-03-10T02:01:05Z",
+    "duration_ms": 60000
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": "agent-intake-receipt/v0.1",
+  "receipt_id": "air-2026-03-10-0001",
+  "intent": {
+    "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
+    "objective": "Detect, classify, and investigate work-item candidates from the day's messages.",
+    "scope": {
+      "project": { "system": "git", "type": "repository", "id": "nv1-ai" },
+      "sources": [{ "system": "discord", "type": "channel", "id": "soporte" }],
+      "window": { "from": "2026-03-09T00:00:00Z", "to": "2026-03-10T00:00:00Z" }
+    }
+  },
+  "actor": {
+    "type": "agent",
+    "id": "intake-job@0.1",
+    "display_name": "Nightly intake job",
+    "runtime": { "name": "intake-job", "version": "0.1.0" },
+    "model": { "provider": "deepseek", "name": "deepseek-chat", "family": "deepseek" }
+  },
+  "authority": {
+    "mode": "explicit",
+    "status": "granted",
+    "scope": {
+      "actions": ["read_sources", "read_repository", "propose_work_item"],
+      "resources": [{ "system": "git", "type": "repository", "id": "nv1-ai" }]
+    },
+    "constraints": ["Read-only over the repository; never creates external tickets."]
+  },
+  "claim": {
+    "statement": "Exporting the weekly report to PDF leaves the date column empty.",
+    "class": "bug",
+    "reported_as": "cuando exporto el reporte semanal a PDF me sale sin fechas",
+    "component": "reports"
+  },
+  "evidence": [
+    {
+      "id": "ev-discord-1",
+      "kind": "source_record",
+      "origin": "human_attestation",
+      "summary": "Message in #soporte reporting the empty date column.",
+      "ref": { "system": "discord", "type": "message", "id": "1180000000000000001" },
+      "excerpt": "cuando exporto el reporte semanal a PDF me sale sin fechas",
+      "author": { "type": "human", "id": "discord:4711" },
+      "observed_at": "2026-03-09T14:31:00Z"
+    },
+    {
+      "id": "ev-discord-2",
+      "kind": "source_record",
+      "origin": "human_attestation",
+      "summary": "Second report from another user in the same thread.",
+      "ref": { "system": "discord", "type": "message", "id": "1180000000000000002" },
+      "excerpt": "me pasa lo mismo con el de marzo",
+      "author": { "type": "human", "id": "discord:5522" },
+      "observed_at": "2026-03-09T15:02:00Z"
+    },
+    {
+      "id": "ev-code-1",
+      "kind": "code_reference",
+      "origin": "system_of_record",
+      "summary": "PDF renderer initializes the date cell empty and never assigns it.",
+      "ref": {
+        "system": "git",
+        "type": "file",
+        "id": "src/reports/pdf.ts",
+        "version": "a1b2c3d4",
+        "uri": "https://git.example/nv1-ai/blob/a1b2c3d4/src/reports/pdf.ts"
+      },
+      "excerpt": "let dateCell = '';",
+      "observed_at": "2026-03-10T02:01:00Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "act-search",
+      "type": "search_code",
+      "summary": "Searched the repository for the PDF report renderer.",
+      "status": "completed",
+      "system": "git",
+      "started_at": "2026-03-10T02:00:10Z",
+      "completed_at": "2026-03-10T02:00:40Z",
+      "coverage": "observed_only",
+      "evidence_ids": ["ev-code-1"]
+    },
+    {
+      "id": "act-classify",
+      "type": "classify",
+      "summary": "Classified the unit as a bug in the reports component.",
+      "status": "completed",
+      "started_at": "2026-03-10T02:00:40Z",
+      "completed_at": "2026-03-10T02:01:00Z"
+    }
+  ],
+  "investigation": {
+    "verdict": "located",
+    "summary": "The PDF renderer builds the date cell from a field it never assigns.",
+    "findings": [
+      {
+        "ref": {
+          "system": "git",
+          "type": "file",
+          "id": "src/reports/pdf.ts",
+          "version": "a1b2c3d4",
+          "metadata": { "line": 41 }
+        },
+        "note": "dateCell is initialized empty and never receives a formatted date.",
+        "symbol": "renderPdfReport",
+        "evidence_ids": ["ev-code-1"]
+      }
+    ],
+    "related": [
+      {
+        "ref": { "system": "github", "type": "issue", "id": "142" },
+        "relationship": "related",
+        "note": "Older issue about the CSV date column; CSV was fixed, PDF was not."
+      }
+    ]
+  },
+  "outcome": {
+    "disposition": "candidate",
+    "summary": "Bug candidate accepted for triage and linked to a tracker ticket.",
+    "claim_level": "ticketed",
+    "candidate": {
+      "title": "PDF weekly report leaves the date column empty",
+      "summary": "Users report the weekly report exported to PDF shows an empty date column. Investigation places the defect in the PDF renderer, which never assigns a formatted date to the date cell.",
+      "criteria": [
+        {
+          "id": "crit-1",
+          "text": "A weekly report exported to PDF shows the formatted date in every row.",
+          "source": "proposed"
+        }
+      ],
+      "missing": []
+    },
+    "acceptance": {
+      "status": "accepted",
+      "actor": { "type": "human", "id": "nv1ruz" },
+      "occurred_at": "2026-03-10T09:15:00Z",
+      "notes": "Confirmed, worth a ticket."
+    },
+    "ticket": {
+      "ref": { "system": "github", "type": "issue", "id": "151" },
+      "created_at": "2026-03-10T09:18:00Z",
+      "created_by": { "type": "human", "id": "nv1ruz" }
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "method": "An independent verifier re-read the cited code and both reports.",
+    "verifier": { "type": "agent", "id": "bm-ai-verify" },
+    "checks": [
+      {
+        "id": "chk-code",
+        "name": "finding_matches_code",
+        "status": "passed",
+        "method": "Re-read src/reports/pdf.ts at a1b2c3d4.",
+        "evidence_ids": ["ev-code-1"],
+        "verifier": {
+          "actor": { "type": "agent", "id": "bm-ai-verify" },
+          "evidence_source": "independent_execution"
+        }
+      },
+      {
+        "id": "chk-reports",
+        "name": "reporters_corroborate",
+        "status": "passed",
+        "method": "Two distinct people in the same thread describe the same symptom.",
+        "evidence_ids": ["ev-discord-1", "ev-discord-2"],
+        "verifier": {
+          "actor": { "type": "agent", "id": "bm-ai-verify" },
+          "evidence_source": "human_judgment"
+        }
+      }
+    ],
+    "evidence_ids": ["ev-code-1", "ev-discord-1", "ev-discord-2"],
+    "verified_at": "2026-03-10T02:01:30Z"
+  },
+  "cost": {
+    "currency": "USD",
+    "total": 0.012,
+    "usage": [{ "name": "tokens", "quantity": 4200, "unit": "tokens", "cost": 0.012 }],
+    "human_minutes": 3
+  },
+  "lineage": {
+    "run_ref": { "system": "nv1-intake", "type": "run", "id": "2026-03-10" },
+    "parent_receipt_refs": [],
+    "references": [
+      {
+        "relationship": "produced_from",
+        "ref": { "system": "discord", "type": "channel", "id": "soporte" }
+      }
+    ]
+  },
+  "human_interventions": [
+    {
+      "id": "hi-approve",
+      "kind": "approval",
+      "actor": { "type": "human", "id": "nv1ruz" },
+      "summary": "Accepted the candidate and created the ticket.",
+      "occurred_at": "2026-03-10T09:15:00Z"
+    }
+  ],
+  "timestamps": {
+    "started_at": "2026-03-10T02:00:00Z",
+    "completed_at": "2026-03-10T02:02:00Z",
+    "issued_at": "2026-03-10T09:20:00Z",
+    "duration_ms": 120000
+  }
+}

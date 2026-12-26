@@ -1,0 +1,7 @@
+{
+  "note": "Test material for the AIR v0.1 conformance vectors. Never use these keys for production receipts.",
+  "key_id": "air-test-key-1",
+  "algorithm": "ed25519",
+  "public_key_base64url": "35A_mnfZXYN9K8RT6yM4Ll1pICX5f18MGsD5HCcUG4w",
+  "private_key_pkcs8_pem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAphsRNLj0TiXnCz4b4znGN3VMIhM1vLWLbXfWVdeLlX\n-----END PRIVATE KEY-----\n"
+}

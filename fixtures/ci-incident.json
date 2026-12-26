@@ -1,0 +1,144 @@
+{
+  "schema_version": "agent-intake-receipt/v0.1",
+  "receipt_id": "air-2026-03-10-0002",
+  "intent": {
+    "summary": "Nightly intake over the service logs for the nv1-ai repository.",
+    "objective": "Detect operational incidents from the day's runtime logs.",
+    "scope": {
+      "project": { "system": "git", "type": "repository", "id": "nv1-ai" },
+      "sources": [{ "system": "opentelemetry", "type": "service", "id": "pdf-worker" }],
+      "window": { "from": "2026-03-09T00:00:00Z", "to": "2026-03-10T00:00:00Z" }
+    }
+  },
+  "actor": {
+    "type": "agent",
+    "id": "intake-job@0.1",
+    "runtime": { "name": "intake-job", "version": "0.1.0" },
+    "model": { "provider": "deepseek", "name": "deepseek-chat", "family": "deepseek" }
+  },
+  "authority": {
+    "mode": "explicit",
+    "status": "granted",
+    "scope": {
+      "actions": ["read_sources", "read_repository", "propose_work_item"],
+      "resources": [{ "system": "git", "type": "repository", "id": "nv1-ai" }]
+    }
+  },
+  "claim": {
+    "statement": "The PDF worker runs out of memory on reports with more than 50k rows.",
+    "class": "incident",
+    "reported_as": "worker oom after report with 60k rows",
+    "component": "pdf-worker"
+  },
+  "evidence": [
+    {
+      "id": "ev-otel-1",
+      "kind": "log_line",
+      "origin": "system_of_record",
+      "summary": "Error span from the pdf-worker service.",
+      "ref": {
+        "system": "opentelemetry",
+        "type": "span",
+        "id": "0af7651916cd43dd",
+        "uri": "https://traces.example/trace/t-9001"
+      },
+      "excerpt": "RangeError: Array buffer allocation failed while rendering report 60k rows",
+      "excerpt": "RangeError: Array buffer allocation failed while rendering report 60k rows",
+      "observed_at": "2026-03-09T22:14:03Z"
+    },
+    {
+      "id": "ev-code-1",
+      "kind": "code_reference",
+      "origin": "system_of_record",
+      "summary": "The renderer buffers all rows in memory before writing the PDF.",
+      "ref": { "system": "git", "type": "file", "id": "src/reports/pdf.ts", "version": "a1b2c3d4" },
+      "excerpt": "const rows = await loadAllRows(query);",
+      "observed_at": "2026-03-10T02:01:10Z"
+    }
+  ],
+  "actions": [
+    {
+      "id": "act-search",
+      "type": "search_code",
+      "summary": "Located the renderer referenced by the stack trace.",
+      "status": "completed",
+      "system": "git",
+      "started_at": "2026-03-10T02:00:30Z",
+      "completed_at": "2026-03-10T02:01:10Z",
+      "coverage": "observed_only",
+      "evidence_ids": ["ev-code-1"]
+    }
+  ],
+  "investigation": {
+    "verdict": "located",
+    "summary": "The renderer accumulates every row in memory before serializing the PDF.",
+    "findings": [
+      {
+        "ref": { "system": "git", "type": "file", "id": "src/reports/pdf.ts", "version": "a1b2c3d4" },
+        "note": "All rows are collected into a single array before rendering.",
+        "symbol": "renderPdfReport",
+        "evidence_ids": ["ev-code-1"]
+      }
+    ],
+    "related": []
+  },
+  "outcome": {
+    "disposition": "candidate",
+    "summary": "Operational incident candidate ready for triage.",
+    "claim_level": "grounded",
+    "candidate": {
+      "title": "PDF worker OOMs on reports over 50k rows",
+      "summary": "The pdf-worker runs out of memory rendering large reports. The trace points at the renderer, which buffers all rows before writing the PDF.",
+      "criteria": [
+        {
+          "id": "crit-1",
+          "text": "Rendering a 60k row report completes without exceeding the worker memory limit.",
+          "source": "proposed"
+        }
+      ],
+      "missing": []
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "method": "An independent verifier re-read the cited file and the trace excerpt.",
+    "verifier": { "type": "agent", "id": "bm-ai-verify" },
+    "checks": [
+      {
+        "id": "chk-code",
+        "name": "finding_matches_code",
+        "status": "passed",
+        "method": "Re-read src/reports/pdf.ts at a1b2c3d4.",
+        "evidence_ids": ["ev-code-1"],
+        "verifier": {
+          "actor": { "type": "agent", "id": "bm-ai-verify" },
+          "evidence_source": "independent_execution"
+        }
+      }
+    ],
+    "evidence_ids": ["ev-code-1", "ev-otel-1"],
+    "verified_at": "2026-03-10T02:01:40Z"
+  },
+  "cost": {
+    "currency": "USD",
+    "total": 0.008,
+    "usage": [{ "name": "tokens", "quantity": 3100, "unit": "tokens", "cost": 0.008 }]
+  },
+  "lineage": {
+    "run_ref": { "system": "nv1-intake", "type": "run", "id": "2026-03-10" },
+    "parent_receipt_refs": [],
+    "references": [
+      {
+        "relationship": "produced_from",
+        "ref": { "system": "opentelemetry", "type": "service", "id": "pdf-worker" }
+      }
+    ]
+  },
+  "human_interventions": [],
+  "timestamps": {
+    "started_at": "2026-03-10T02:00:20Z",
+    "completed_at": "2026-03-10T02:02:00Z",
+    "issued_at": "2026-03-10T02:02:10Z",
+    "duration_ms": 100000
+  }
+}
