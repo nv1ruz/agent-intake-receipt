@@ -6,7 +6,7 @@ proposed — or rejected — as a work item, and how strongly that claim is back
 
 This document is the source of truth for decisions. If something is not here,
 it is not decided. The normative contract reference lives in
-[docs/v0.1.md](v0.1.md).
+[docs/REFERENCE.md](REFERENCE.md).
 
 ## Objective
 
@@ -52,7 +52,7 @@ it is not decided. The normative contract reference lives in
 | Closed vocabularies | `class`, `disposition`, `origin`, `coverage`, `human_interventions.kind` are closed; producer data goes in namespaced `extensions` the core validator ignores | Validators can check enums; extensions never change core validation results |
 | Versioning | Exact `schema_version`; additive within a version; breaking field or meaning changes require a new version | Conforming validators dispatch on the declared version |
 | Toolchain | TypeScript SDK, Node ≥ 22, Web Crypto, AJV Draft 2020-12 (full formats), Vitest | No native dependencies; hashing and Ed25519 verification work in Node and browsers |
-| Reference doc | `docs/v0.1.md` is manual and updated with the schema and validator | The schema carries shapes, not semantics (ladder, invariants); it stays one normative prose source, pinned behaviorally by vectors and tests |
+| Reference doc | `docs/REFERENCE.md` is manual and updated with the schema and validator | The schema carries shapes, not semantics (ladder, invariants); it stays one normative prose source, pinned behaviorally by vectors and tests |
 
 ## Discarded alternatives
 
@@ -96,7 +96,7 @@ it is not decided. The normative contract reference lives in
 | Self-verification relies on identity equality (`type` + `id`) | Tying two ids to one operator needs an identity system | A real case of one actor verifying its own work under a second id |
 | A recorded claim level is producer-asserted | The validator checks the claim against the fields and the SDK re-derives it (`highestSupportedAgentIntakeClaimLevel`); a consumer that needs more re-derives | Consumers relying on the claimed level without re-deriving |
 | Verifying a feed commitment requires the records | The root only means something against the records it commits to | A consumer needs to verify a root with no way to fetch the records |
-| `docs/v0.1.md` is manual and can drift from schema and validator | The prose carries semantics the schema does not; behavioral drift is caught by tests and vectors, wording drift is not | A doc/behavior mismatch found after release — then a generator lands |
+| `docs/REFERENCE.md` is manual and can drift from schema and validator | The prose carries semantics the schema does not; behavioral drift is caught by tests and vectors, wording drift is not | A doc/behavior mismatch found after release — then a generator lands |
 | Test signing key is checked in `conformance/` | Conformance vectors must reproduce a signed fixture; the key is labelled test material | Anyone using that key outside tests |
 
 ## Open questions

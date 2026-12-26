@@ -580,7 +580,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["feed_id", "algorithm", "root"],
-      "description": "A commitment to the exact source records this receipt was produced from, without carrying them. See docs/v0.1.md for the air-feed-merkle/v1 construction.",
+      "description": "A commitment to the exact source records this receipt was produced from, without carrying them. See docs/REFERENCE.md for the air-feed-merkle/v1 construction.",
       "properties": {
         "feed_id": { "$ref": "#/$defs/id" },
         "algorithm": { "const": "sha256" },

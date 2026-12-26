@@ -33,7 +33,7 @@ Expect `validation: ok (agent-intake-receipt/v0.1)`,
 
 | I want | Go to |
 | --- | --- |
-| Contract fields, claim levels, validation issues, signature, verifier | [Reference](docs/v0.1.md) |
+| Contract fields, claim levels, validation issues, signature, verifier | [Reference](docs/REFERENCE.md) |
 | Decisions, discarded alternatives, invariants | [Design](docs/DESIGN.md) |
 | Rules for changing the code or verifying a change | [Operation](AGENTS.md) |
 

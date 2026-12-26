@@ -1,4 +1,4 @@
-# Agent Intake Receipt v0.1
+# Reference: Agent Intake Receipt
 
 v0.1 is the first interoperability preview of the Agent Intake Receipt contract.
 It records how an observed problem was detected, classified, investigated, and

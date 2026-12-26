@@ -5,7 +5,7 @@ validator, offline verifier. Stack: TypeScript (ESM, Node ≥ 22, Web Crypto),
 AJV Draft 2020-12, Vitest.
 
 The authoritative record is [docs/DESIGN.md](docs/DESIGN.md); the normative
-contract reference is [docs/v0.1.md](docs/v0.1.md); executable criteria are
+contract reference is [docs/REFERENCE.md](docs/REFERENCE.md); executable criteria are
 `tests/` and `conformance/`. If something is not there, it is not decided.
 
 ## Rules
@@ -34,7 +34,7 @@ src/          canonical JSON, validator, claims, signature, integrity, feed, CLI
 fixtures/     receipts: positive, signed, and negative
 conformance/  language-neutral vectors and test signing key
 scripts/      rebuilds the derived fixtures and vectors
-docs/         DESIGN.md (decisions), v0.1.md (contract reference)
+docs/         DESIGN.md (decisions), REFERENCE.md (contract reference)
 tests/        Vitest specs; docs.spec.ts checks doc links and reachability
 ```
 
@@ -54,6 +54,6 @@ link checker. The signed-fixture command in `README.md` must exit 0.
 - Re-run `npm run build:vectors` when fixtures, hashing/signing/validation
   output, or the test key change; `git diff -- conformance fixtures` must stay
   empty.
-- Contract change: update `docs/v0.1.md` and the affected vectors in the same
+- Contract change: update `docs/REFERENCE.md` and the affected vectors in the same
   change. Decision change: `docs/DESIGN.md`. Entry-level change only:
   `README.md`.
