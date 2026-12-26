@@ -16,6 +16,19 @@ function pointerEscape(value: string): string {
   return value.replaceAll('~', '~0').replaceAll('/', '~1');
 }
 
+function parseReceiptTimestamp(value: string): number {
+  // RFC 3339 permits a leap second (:60); Date.parse returns NaN for it.
+  const leap =
+    /^(\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}):60(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$/u.exec(
+      value
+    );
+  if (leap) {
+    const base = Date.parse(`${leap[1]}:59${leap[2] ?? ''}${leap[3]}`);
+    return Number.isNaN(base) ? Number.NaN : base + 1000;
+  }
+  return Date.parse(value);
+}
+
 function compareIssues(
   a: AgentIntakeReceiptValidationIssue,
   b: AgentIntakeReceiptValidationIssue
@@ -149,9 +162,9 @@ function semanticIssues(receipt: AgentIntakeReceipt): AgentIntakeReceiptValidati
   );
 
   // Timestamp ordering.
-  const startedAt = Date.parse(receipt.timestamps.started_at);
-  const completedAt = Date.parse(receipt.timestamps.completed_at);
-  const issuedAt = Date.parse(receipt.timestamps.issued_at);
+  const startedAt = parseReceiptTimestamp(receipt.timestamps.started_at);
+  const completedAt = parseReceiptTimestamp(receipt.timestamps.completed_at);
+  const issuedAt = parseReceiptTimestamp(receipt.timestamps.issued_at);
   if (!(startedAt <= completedAt && completedAt <= issuedAt)) {
     issues.push({
       path: '/timestamps',
@@ -162,7 +175,7 @@ function semanticIssues(receipt: AgentIntakeReceipt): AgentIntakeReceiptValidati
   const inRun = (timestamp: number): boolean => timestamp >= startedAt && timestamp <= issuedAt;
   const checkInRun = (declared: string | undefined, path: string): void => {
     if (declared === undefined) return;
-    if (!inRun(Date.parse(declared))) {
+    if (!inRun(parseReceiptTimestamp(declared))) {
       issues.push({
         path,
         code: 'semantic.timestamp_order',
@@ -172,7 +185,7 @@ function semanticIssues(receipt: AgentIntakeReceipt): AgentIntakeReceiptValidati
   };
 
   receipt.evidence.forEach((evidence, index) => {
-    if (Date.parse(evidence.observed_at) > issuedAt) {
+    if (parseReceiptTimestamp(evidence.observed_at) > issuedAt) {
       issues.push({
         path: `/evidence/${index}/observed_at`,
         code: 'semantic.timestamp_order',
@@ -186,7 +199,7 @@ function semanticIssues(receipt: AgentIntakeReceipt): AgentIntakeReceiptValidati
     if (
       action.started_at !== undefined &&
       action.completed_at !== undefined &&
-      Date.parse(action.completed_at) < Date.parse(action.started_at)
+      parseReceiptTimestamp(action.completed_at) < parseReceiptTimestamp(action.started_at)
     ) {
       issues.push({
         path: `/actions/${index}/completed_at`,
@@ -206,8 +219,8 @@ function semanticIssues(receipt: AgentIntakeReceipt): AgentIntakeReceiptValidati
     checkInRun(receipt.outcome.ticket.created_at, '/outcome/ticket/created_at');
     if (
       receipt.outcome.acceptance?.occurred_at !== undefined &&
-      Date.parse(receipt.outcome.ticket.created_at) <
-        Date.parse(receipt.outcome.acceptance.occurred_at)
+      parseReceiptTimestamp(receipt.outcome.ticket.created_at) <
+        parseReceiptTimestamp(receipt.outcome.acceptance.occurred_at)
     ) {
       issues.push({
         path: '/outcome/ticket/created_at',

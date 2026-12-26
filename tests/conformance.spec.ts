@@ -164,6 +164,23 @@ describe('Agent Intake Receipt v0.1 conformance: input guards and raw parsing', 
     );
   });
 
+  it('accepts an RFC 3339 leap second timestamp, ordering it as the next minute', () => {
+    const receipt = fixture('noise-message');
+    receipt.timestamps.started_at = '2026-03-10T23:59:59Z';
+    receipt.timestamps.completed_at = '2026-03-10T23:59:60Z';
+    receipt.timestamps.issued_at = '2026-03-11T00:00:05Z';
+    receipt.actions[0].started_at = '2026-03-11T00:00:01Z';
+    receipt.actions[0].completed_at = '2026-03-11T00:00:02Z';
+    expect(validateAgentIntakeReceipt(receipt).ok).toBe(true);
+
+    const outOfWindow = fixture('noise-message');
+    outOfWindow.timestamps.completed_at = '2026-03-10T23:59:60Z';
+    const result = validateAgentIntakeReceipt(outOfWindow);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.issues.map((issue) => issue.path)).toEqual(['/timestamps']);
+  });
+
   it('parseAgentIntakeReceiptJson accepts a valid receipt', () => {
     const receipt = fixture('noise-message');
     expect(parseAgentIntakeReceiptJson(JSON.stringify(receipt)).receipt_id).toBe(
