@@ -13,12 +13,12 @@ contract reference is [docs/REFERENCE.md](docs/REFERENCE.md); executable criteri
 - The contract keeps no producer by name: `src/` must not mention a producer,
   channel, or vendor — guarded by `tests/vocabulary.spec.ts`. Producers are
   separate repos and cross the boundary only as a receipt document.
-- `schema/agent-intake-receipt.v0.1.schema.json` is the source of truth for
+- `schema/agent-intake-receipt.v1.0.schema.json` is the source of truth for
   structure; `src/types.ts` and the validator follow it.
 - Never edit `fixtures/discord-report.signed.json`, `fixtures/invalid-*.json`,
-  or `conformance/agent-intake-receipt-v0.1-vectors.json` by hand: regenerate
+  or `conformance/agent-intake-receipt-v1.0-vectors.json` by hand: regenerate
   with `npm run build:vectors`. The key in
-  `conformance/agent-intake-receipt-test-key.v0.1.json` is test material only.
+  `conformance/agent-intake-receipt-test-key.v1.0.json` is test material only.
 - Every behavior change ships with its test; a new conformance boundary also
   ships a fixture or vector.
 - Claim ladder semantics, independence rules, and integrity states change only
@@ -29,7 +29,7 @@ contract reference is [docs/REFERENCE.md](docs/REFERENCE.md); executable criteri
 ## Structure
 
 ```text
-schema/       JSON Schema Draft 2020-12 of the v0.1 contract
+schema/       JSON Schema Draft 2020-12 of the v1.0 contract
 src/          canonical JSON, validator, claims, signature, integrity, feed, CLI, bin
 fixtures/     receipts: positive, signed, and negative
 conformance/  language-neutral vectors and test signing key

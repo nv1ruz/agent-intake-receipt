@@ -5,7 +5,7 @@ problem was detected, classified, investigated, and proposed — or rejected —
 a work item, and how strongly the claim is supported. For teams whose agents
 turn raw signals (chats, logs, traces) into candidate work items.
 
-- Status: alpha — 0.1.0
+- Status: stable — 1.0.0
 - Requirements: Node.js ≥ 22
 - License: MIT
 
@@ -25,7 +25,7 @@ node dist/src/bin.js fixtures/discord-report.signed.json \
   --key 35A_mnfZXYN9K8RT6yM4Ll1pICX5f18MGsD5HCcUG4w --strict
 ```
 
-Expect `validation: ok (agent-intake-receipt/v0.1)`,
+Expect `validation: ok (agent-intake-receipt/v1.0)`,
 `claim level: ticketed; highest supported: ticketed`, `content hash: verified`,
 `signature 0 [air-test-key-1]: verified (attests: observed)` and `exit: 0`.
 

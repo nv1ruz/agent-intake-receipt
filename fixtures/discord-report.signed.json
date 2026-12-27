@@ -1,5 +1,5 @@
 {
-  "schema_version": "agent-intake-receipt/v0.1",
+  "schema_version": "agent-intake-receipt/v1.0",
   "receipt_id": "air-2026-03-10-0001",
   "intent": {
     "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -311,7 +311,7 @@
     "content_hash": {
       "algorithm": "sha-256",
       "encoding": "hex",
-      "value": "f92136512e3a39950f8e5ad1a11beeb7cc98af90c16841f21f514f3cbb2752f6"
+      "value": "c128051a42165341526e5ef7f2bca996b712423dbefafa6c16b6e56dd8018e8a"
     },
     "signatures": [
       {
@@ -324,7 +324,7 @@
         },
         "signed_at": "2026-03-10T09:20:00Z",
         "attests": "observed",
-        "value": "gI5CKa7Eqwwux3tSAfxKjhMiLMWOEeEQZ5eEVcKkXAZIoJ_eIo-s7FRzpAhM8cNBS_fqzaWNs7Qfg8QcEmIJAA"
+        "value": "hC7EY3U50DPOpzzOvz_bT6A7P6HXNuXmyDccCOPoGYThomFgbmYuOCRK6D6HMr_v8lk88_ukyhaoyHdEtrfgDA"
       }
     ]
   }

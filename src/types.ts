@@ -1,8 +1,8 @@
-export const AGENT_INTAKE_RECEIPT_SCHEMA_VERSION = 'agent-intake-receipt/v0.1';
+export const AGENT_INTAKE_RECEIPT_SCHEMA_VERSION = 'agent-intake-receipt/v1.0';
 export const AGENT_INTAKE_RECEIPT_SCHEMA_ID =
-  'https://agent-intake-receipt.dev/schema/v0.1/agent-intake-receipt.schema.json';
+  'https://raw.githubusercontent.com/nv1ruz/agent-intake-receipt/v1.0.0/schema/agent-intake-receipt.v1.0.schema.json';
 export const AGENT_INTAKE_RECEIPT_SIGNATURE_PROFILE =
-  'agent-intake-receipt-signature/v0.1';
+  'agent-intake-receipt-signature/v1.0';
 export const AGENT_INTAKE_RECEIPT_MAX_INPUT_DEPTH = 64;
 export const AGENT_INTAKE_RECEIPT_MAX_INPUT_NODES = 50000;
 export const AGENT_INTAKE_RECEIPT_MAX_VALIDATION_ISSUES = 100;

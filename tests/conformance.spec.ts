@@ -14,7 +14,7 @@ import {
 } from '../src/index.ts';
 import { fixture, readJson, vectors } from './helpers.ts';
 
-describe('Agent Intake Receipt v0.1 conformance: fixtures', () => {
+describe('Agent Intake Receipt v1.0 conformance: fixtures', () => {
   it.each([
     ['discord-report', 'ticketed'],
     ['ci-incident', 'grounded'],
@@ -62,7 +62,7 @@ describe('Agent Intake Receipt v0.1 conformance: fixtures', () => {
   });
 });
 
-describe('Agent Intake Receipt v0.1 conformance: vectors', () => {
+describe('Agent Intake Receipt v1.0 conformance: vectors', () => {
   for (const vector of vectors.validation_vectors) {
     it(`validation vector: ${vector.name}`, () => {
       const result = validateAgentIntakeReceipt(vector.receipt);
@@ -130,7 +130,7 @@ describe('Agent Intake Receipt v0.1 conformance: vectors', () => {
   });
 });
 
-describe('Agent Intake Receipt v0.1 conformance: input guards and raw parsing', () => {
+describe('Agent Intake Receipt v1.0 conformance: input guards and raw parsing', () => {
   it('rejects inputs deeper than the nesting limit', () => {
     let deep: any = 1;
     for (let i = 0; i < 70; i += 1) deep = { x: deep };
@@ -189,7 +189,7 @@ describe('Agent Intake Receipt v0.1 conformance: input guards and raw parsing', 
   });
 });
 
-describe('Agent Intake Receipt v0.1 conformance: extensions and issue bounds', () => {
+describe('Agent Intake Receipt v1.0 conformance: extensions and issue bounds', () => {
   it('accepts dotted namespaced extensions and rejects unprefixed keys', () => {
     const receipt = fixture('noise-message');
     const withExtension = { ...receipt, extensions: { 'org.example.triage/v1': { lane: 'soporte' } } };

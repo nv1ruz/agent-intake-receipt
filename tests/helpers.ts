@@ -11,13 +11,13 @@ export function readText(relativePath: string): string {
   return readFileSync(join(repoRoot, relativePath), 'utf8');
 }
 
-export const vectors = readJson('conformance/agent-intake-receipt-v0.1-vectors.json');
+export const vectors = readJson('conformance/agent-intake-receipt-v1.0-vectors.json');
 export const testKey: {
   key_id: string;
   algorithm: string;
   public_key_base64url: string;
   private_key_pkcs8_pem: string;
-} = readJson('conformance/agent-intake-receipt-test-key.v0.1.json');
+} = readJson('conformance/agent-intake-receipt-test-key.v1.0.json');
 
 export function fixture<T = any>(name: string): T {
   return readJson(`fixtures/${name}.json`);

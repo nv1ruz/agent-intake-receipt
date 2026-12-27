@@ -1,15 +1,15 @@
 # Reference: Agent Intake Receipt
 
-v0.1 is the first interoperability preview of the Agent Intake Receipt contract.
+v1.0 is the first stable version of the Agent Intake Receipt contract.
 It records how an observed problem was detected, classified, investigated, and
 proposed — or rejected — as a work item, with the strength of every claim made
 explicit and the whole record verifiable offline.
 
-- Schema version: `agent-intake-receipt/v0.1`
-- JSON Schema: `schema/agent-intake-receipt.v0.1.schema.json`
-  (`$id` `https://agent-intake-receipt.dev/schema/v0.1/agent-intake-receipt.schema.json`)
+- Schema version: `agent-intake-receipt/v1.0`
+- JSON Schema: `schema/agent-intake-receipt.v1.0.schema.json`
+  (`$id` `https://raw.githubusercontent.com/nv1ruz/agent-intake-receipt/v1.0.0/schema/agent-intake-receipt.v1.0.schema.json`)
 - Dialect: JSON Schema Draft 2020-12
-- Signature profile: `agent-intake-receipt-signature/v0.1`
+- Signature profile: `agent-intake-receipt-signature/v1.0`
 
 > Manual reference. Update it in the same change that touches the schema,
 > validator, or verifier contract. Generated artifacts (fixtures and conformance
@@ -36,7 +36,7 @@ solutions) is a decision: see [DESIGN.md](DESIGN.md#non-goals).
 
 | Record | What it holds |
 | --- | --- |
-| `schema_version` | `agent-intake-receipt/v0.1` |
+| `schema_version` | `agent-intake-receipt/v1.0` |
 | `receipt_id` | Producer-owned identity of this receipt |
 | `intent` | What the intake was asked to do: `summary`, optional `scope` (project, sources, window), `consequential` (default `true`) |
 | `actor` | Who produced the receipt: agent, service, or human; model and runtime when relevant |
@@ -189,7 +189,7 @@ signatures without that hash are invalid.
   `malformed`, `unsupported`. Signature states: `verified`, `invalid`,
   `unsupported`, `malformed`, `not_checked`, `error`. Signer trust is never
   evaluated; key resolution and trust are consumer policy.
-- **Signature profile** `agent-intake-receipt-signature/v0.1` — Ed25519 with a
+- **Signature profile** `agent-intake-receipt-signature/v1.0` — Ed25519 with a
   canonical unpadded base64url 64-byte signature (`^[A-Za-z0-9_-]{85}[AQgw]$`).
   The signed message is the UTF-8 encoding of RFC 8785 canonical JSON with this
   semantic shape:
@@ -200,7 +200,7 @@ signatures without that hash are invalid.
     "algorithm": "sha-256",
     "value": "lowercase 64-character hex"
   },
-  "profile": "agent-intake-receipt-signature/v0.1",
+  "profile": "agent-intake-receipt-signature/v1.0",
   "protected": {
     "algorithm": "ed25519",
     "encoding": "base64url",

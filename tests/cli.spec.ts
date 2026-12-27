@@ -40,7 +40,7 @@ describe('air-verify CLI', () => {
     );
     expect(code).toBe(AIR_VERIFY_EXIT.ok);
     expect(err()).toBe('');
-    expect(out()).toContain('validation: ok (agent-intake-receipt/v0.1)');
+    expect(out()).toContain('validation: ok (agent-intake-receipt/v1.0)');
     expect(out()).toContain('claim level: ticketed; highest supported: ticketed');
     expect(out()).toContain('content hash: verified');
     expect(out()).toContain(`signature 0 [${testKey.key_id}]: verified (attests: observed)`);

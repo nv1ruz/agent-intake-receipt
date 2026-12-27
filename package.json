@@ -1,7 +1,7 @@
 {
   "name": "@nv1ruz/agent-intake-receipt",
-  "version": "0.1.0",
-  "description": "Account-free Agent Intake Receipt (AIR) contract (v0.1), types, deterministic validator, and offline verifier.",
+  "version": "1.0.0",
+  "description": "Account-free Agent Intake Receipt (AIR) contract (v1.0), types, deterministic validator, and offline verifier.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -28,7 +28,7 @@
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"
     },
-    "./schema": "./schema/agent-intake-receipt.v0.1.schema.json",
+    "./schema": "./schema/agent-intake-receipt.v1.0.schema.json",
     "./fixtures/*": "./fixtures/*",
     "./conformance/*": "./conformance/*"
   },

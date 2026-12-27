@@ -3,7 +3,7 @@
  *   fixtures/discord-report.signed.json
  *   fixtures/invalid-missing-authority.json
  *   fixtures/invalid-unresolved-evidence.json
- *   conformance/agent-intake-receipt-v0.1-vectors.json
+ *   conformance/agent-intake-receipt-v1.0-vectors.json
  *
  *   node scripts/build-conformance-vectors.ts
  */
@@ -32,7 +32,7 @@ const clone = <T>(value: T): T => structuredClone(value);
 
 
 // ---------------------------------------------------------------- test key
-const testKey = readJson('conformance/agent-intake-receipt-test-key.v0.1.json');
+const testKey = readJson('conformance/agent-intake-receipt-test-key.v1.0.json');
 const privateKey = createPrivateKey(testKey.private_key_pkcs8_pem);
 
 // ---------------------------------------------------------------- fixtures
@@ -245,7 +245,7 @@ const validationVectors = validationCases.map(({ name, receipt }) => {
 // ---------------------------------------------------------------- signature vectors
 const signatureVectors = {
   signed_fixture: 'fixtures/discord-report.signed.json',
-  profile: 'agent-intake-receipt-signature/v0.1',
+  profile: 'agent-intake-receipt-signature/v1.0',
   vectors: [
     {
       name: 'discord-report.signed',
@@ -258,11 +258,11 @@ const signatureVectors = {
 };
 
 // ---------------------------------------------------------------- write
-writeJson('conformance/agent-intake-receipt-v0.1-vectors.json', {
+writeJson('conformance/agent-intake-receipt-v1.0-vectors.json', {
   vector_version: '1',
-  contract: 'agent-intake-receipt/v0.1',
+  contract: 'agent-intake-receipt/v1.0',
   description:
-    'Cross-language conformance vectors for Agent Intake Receipt v0.1: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.',
+    'Cross-language conformance vectors for Agent Intake Receipt v1.0: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.',
   test_signing_key: {
     note: 'Test material for these vectors. Never use this key for production receipts.',
     key_id: testKey.key_id,

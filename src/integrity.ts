@@ -134,7 +134,7 @@ export async function withAgentIntakeReceiptContentHash(
 
 /**
  * Canonical signed payload for one signature, in profile
- * `agent-intake-receipt-signature/v0.1`. The declared content hash is bound
+ * `agent-intake-receipt-signature/v1.0`. The declared content hash is bound
  * normalized to lowercase hex and algorithm `sha-256`.
  */
 export function canonicalizeAgentIntakeSignaturePayload(
@@ -149,7 +149,7 @@ export function canonicalizeAgentIntakeSignaturePayload(
   }
   if (signature.algorithm !== 'ed25519' || signature.encoding !== 'base64url') {
     throw new TypeError(
-      'Agent Intake Receipt v0.1 signatures require ed25519 with base64url encoding.'
+      'Agent Intake Receipt v1.0 signatures require ed25519 with base64url encoding.'
     );
   }
   return canonicalizeJson({

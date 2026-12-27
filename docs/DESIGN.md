@@ -51,6 +51,7 @@ it is not decided. The normative contract reference lives in
 | Sources binding | `lineage.feed_commitments[]` (`air-feed-merkle/v1`: RFC 6962 tree over sorted, domain-separated leaves) | Binds the exact source records without carrying them and without depending on export order |
 | Closed vocabularies | `class`, `disposition`, `origin`, `coverage`, `human_interventions.kind` are closed; producer data goes in namespaced `extensions` the core validator ignores | Validators can check enums; extensions never change core validation results |
 | Versioning | Exact `schema_version`; additive within a version; breaking field or meaning changes require a new version | Conforming validators dispatch on the declared version |
+| Canonical schema `$id` | `https://raw.githubusercontent.com/nv1ruz/agent-intake-receipt/v1.0.0/schema/agent-intake-receipt.v1.0.schema.json` | Tag-pinned raw URL: dereferenceable without owning a domain, immutable because the tag never moves; a hosted URL can replace it with a new schema version |
 | Toolchain | TypeScript SDK, Node ≥ 22, Web Crypto, AJV Draft 2020-12 (full formats), Vitest | No native dependencies; hashing and Ed25519 verification work in Node and browsers |
 | Reference doc | `docs/REFERENCE.md` is manual and updated with the schema and validator | The schema carries shapes, not semantics (ladder, invariants); it stays one normative prose source, pinned behaviorally by vectors and tests |
 
@@ -101,8 +102,6 @@ it is not decided. The normative contract reference lives in
 
 ## Open questions
 
-- The canonical schema `$id` host is still the placeholder
-  `https://agent-intake-receipt.dev/...`.
 - Whether the field tables should later be generated from the JSON Schema while
   the semantic rules stay manual.
 - Integration guide: only when there is a first external consumer to write it

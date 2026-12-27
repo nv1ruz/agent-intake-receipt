@@ -1,5 +1,5 @@
 {
-  "schema_version": "agent-intake-receipt/v0.1",
+  "schema_version": "agent-intake-receipt/v1.0",
   "receipt_id": "air-2026-03-10-0004",
   "intent": {
     "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",

@@ -1,7 +1,7 @@
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
 
-import schemaJson from '../schema/agent-intake-receipt.v0.1.schema.json' with { type: 'json' };
+import schemaJson from '../schema/agent-intake-receipt.v1.0.schema.json' with { type: 'json' };
 import {
   AGENT_INTAKE_RECEIPT_SCHEMA_ID,
   AGENT_INTAKE_RECEIPT_SCHEMA_VERSION,
@@ -36,5 +36,5 @@ addFormats(ajv, { mode: 'full' });
 
 export const agentIntakeReceiptSchema = schemaJson;
 
-/** Fail-fast structural validation against the v0.1 JSON Schema. */
+/** Fail-fast structural validation against the v1.0 JSON Schema. */
 export const validateAgentIntakeReceiptSchema = ajv.compile(agentIntakeReceiptSchema);

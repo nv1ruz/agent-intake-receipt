@@ -1,7 +1,7 @@
 {
   "vector_version": "1",
-  "contract": "agent-intake-receipt/v0.1",
-  "description": "Cross-language conformance vectors for Agent Intake Receipt v0.1: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.",
+  "contract": "agent-intake-receipt/v1.0",
+  "description": "Cross-language conformance vectors for Agent Intake Receipt v1.0: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.",
   "test_signing_key": {
     "note": "Test material for these vectors. Never use this key for production receipts.",
     "key_id": "air-test-key-1",
@@ -83,39 +83,39 @@
     {
       "name": "discord-report",
       "fixture": "fixtures/discord-report.json",
-      "sha256_hex": "f92136512e3a39950f8e5ad1a11beeb7cc98af90c16841f21f514f3cbb2752f6"
+      "sha256_hex": "c128051a42165341526e5ef7f2bca996b712423dbefafa6c16b6e56dd8018e8a"
     },
     {
       "name": "ci-incident",
       "fixture": "fixtures/ci-incident.json",
-      "sha256_hex": "5459aca6c83a0e323ea1a4402085b9756ccb8e56d97acb35289b55807f363799"
+      "sha256_hex": "c0f4802fa7765bf1879ca392a029ac25fb54f52c335e4b632b07b26103bb59a1"
     },
     {
       "name": "noise-message",
       "fixture": "fixtures/noise-message.json",
-      "sha256_hex": "3fa4acbd58890961482f0ad20b8fe49cd9db4498302ed1e13cfb9d5a43786e0e"
+      "sha256_hex": "160415f533fb71ae49235a8ce76111542c06cb9422f5263031095d86ed29753c"
     },
     {
       "name": "duplicate-issue",
       "fixture": "fixtures/duplicate-issue.json",
-      "sha256_hex": "78974e07931887c1e5543dc4fa1eb1bb98be56745b3ade3f88df6459de6f7209"
+      "sha256_hex": "47b2b2e2a8072c2845edc4a3410861c454ee9ea088fd3dc3b91c331aca2b19d6"
     },
     {
       "name": "discord-report.signed",
       "fixture": "fixtures/discord-report.signed.json",
-      "sha256_hex": "f92136512e3a39950f8e5ad1a11beeb7cc98af90c16841f21f514f3cbb2752f6"
+      "sha256_hex": "c128051a42165341526e5ef7f2bca996b712423dbefafa6c16b6e56dd8018e8a"
     }
   ],
   "signature_vectors": {
     "signed_fixture": "fixtures/discord-report.signed.json",
-    "profile": "agent-intake-receipt-signature/v0.1",
+    "profile": "agent-intake-receipt-signature/v1.0",
     "vectors": [
       {
         "name": "discord-report.signed",
         "key_id": "air-test-key-1",
-        "content_hash_hex": "f92136512e3a39950f8e5ad1a11beeb7cc98af90c16841f21f514f3cbb2752f6",
-        "payload_canonical_json": "{\"content_hash\":{\"algorithm\":\"sha-256\",\"value\":\"f92136512e3a39950f8e5ad1a11beeb7cc98af90c16841f21f514f3cbb2752f6\"},\"profile\":\"agent-intake-receipt-signature/v0.1\",\"protected\":{\"algorithm\":\"ed25519\",\"attests\":\"observed\",\"encoding\":\"base64url\",\"key_id\":\"air-test-key-1\",\"signed_at\":\"2026-03-10T09:20:00Z\",\"signer\":{\"id\":\"intake-job@0.1\",\"type\":\"agent\"}}}",
-        "signature_value": "gI5CKa7Eqwwux3tSAfxKjhMiLMWOEeEQZ5eEVcKkXAZIoJ_eIo-s7FRzpAhM8cNBS_fqzaWNs7Qfg8QcEmIJAA"
+        "content_hash_hex": "c128051a42165341526e5ef7f2bca996b712423dbefafa6c16b6e56dd8018e8a",
+        "payload_canonical_json": "{\"content_hash\":{\"algorithm\":\"sha-256\",\"value\":\"c128051a42165341526e5ef7f2bca996b712423dbefafa6c16b6e56dd8018e8a\"},\"profile\":\"agent-intake-receipt-signature/v1.0\",\"protected\":{\"algorithm\":\"ed25519\",\"attests\":\"observed\",\"encoding\":\"base64url\",\"key_id\":\"air-test-key-1\",\"signed_at\":\"2026-03-10T09:20:00Z\",\"signer\":{\"id\":\"intake-job@0.1\",\"type\":\"agent\"}}}",
+        "signature_value": "hC7EY3U50DPOpzzOvz_bT6A7P6HXNuXmyDccCOPoGYThomFgbmYuOCRK6D6HMr_v8lk88_ukyhaoyHdEtrfgDA"
       }
     ]
   },
@@ -123,7 +123,7 @@
     {
       "name": "positive_discord_report",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0001",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -438,7 +438,7 @@
     {
       "name": "positive_ci_incident",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0002",
         "intent": {
           "summary": "Nightly intake over the service logs for the nv1-ai repository.",
@@ -656,7 +656,7 @@
     {
       "name": "positive_noise_message",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -806,7 +806,7 @@
     {
       "name": "positive_duplicate_issue",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0004",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -997,7 +997,7 @@
     {
       "name": "positive_discord_report_signed",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0001",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -1309,7 +1309,7 @@
           "content_hash": {
             "algorithm": "sha-256",
             "encoding": "hex",
-            "value": "f92136512e3a39950f8e5ad1a11beeb7cc98af90c16841f21f514f3cbb2752f6"
+            "value": "c128051a42165341526e5ef7f2bca996b712423dbefafa6c16b6e56dd8018e8a"
           },
           "signatures": [
             {
@@ -1322,7 +1322,7 @@
               },
               "signed_at": "2026-03-10T09:20:00Z",
               "attests": "observed",
-              "value": "gI5CKa7Eqwwux3tSAfxKjhMiLMWOEeEQZ5eEVcKkXAZIoJ_eIo-s7FRzpAhM8cNBS_fqzaWNs7Qfg8QcEmIJAA"
+              "value": "hC7EY3U50DPOpzzOvz_bT6A7P6HXNuXmyDccCOPoGYThomFgbmYuOCRK6D6HMr_v8lk88_ukyhaoyHdEtrfgDA"
             }
           ]
         }
@@ -1333,7 +1333,7 @@
     {
       "name": "schema_missing_authority",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -1472,7 +1472,7 @@
     {
       "name": "schema_invalid_claim_level",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0001",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -1794,7 +1794,7 @@
     {
       "name": "semantic_cited_requires_excerpt",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0001",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -2113,7 +2113,7 @@
     {
       "name": "semantic_corroboration_requires_two_sources",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0001",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -2439,7 +2439,7 @@
     {
       "name": "semantic_self_verification",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0002",
         "intent": {
           "summary": "Nightly intake over the service logs for the nv1-ai repository.",
@@ -2664,7 +2664,7 @@
     {
       "name": "semantic_claim_level_unsupported",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0002",
         "intent": {
           "summary": "Nightly intake over the service logs for the nv1-ai repository.",
@@ -2889,7 +2889,7 @@
     {
       "name": "semantic_self_acceptance",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0001",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -3211,7 +3211,7 @@
     {
       "name": "semantic_unresolved_evidence_ref",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -3368,7 +3368,7 @@
     {
       "name": "semantic_duplicate_id",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -3525,7 +3525,7 @@
     {
       "name": "semantic_timestamp_order",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -3682,7 +3682,7 @@
     {
       "name": "semantic_candidate_support",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0002",
         "intent": {
           "summary": "Nightly intake over the service logs for the nv1-ai repository.",
@@ -3895,7 +3895,7 @@
     {
       "name": "semantic_duplicate_support",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0004",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -4083,7 +4083,7 @@
     {
       "name": "semantic_insufficient_support",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -4240,7 +4240,7 @@
     {
       "name": "semantic_claim_level_on_noise",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
@@ -4398,7 +4398,7 @@
     {
       "name": "semantic_duplicate_feed_id",
       "receipt": {
-        "schema_version": "agent-intake-receipt/v0.1",
+        "schema_version": "agent-intake-receipt/v1.0",
         "receipt_id": "air-2026-03-10-0003",
         "intent": {
           "summary": "Nightly intake over the soporte channel for the nv1-ai repository.",
