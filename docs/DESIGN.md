@@ -49,6 +49,7 @@ it is not decided. The normative contract reference lives in
 | Signed payload | Binds the declared content hash normalized to lowercase hex and algorithm `sha-256`; carries `attests` (`ingested` / `observed`) | The signature binds content and protected metadata; what a signature asserts is explicit |
 | Signed scope | The signature binds the declared hash, not the recomputed one | A tampered hash is reported as content mismatch without invalidating signatures over unchanged declared bytes; the three states stay separate |
 | Sources binding | `lineage.feed_commitments[]` (`air-feed-merkle/v1`: RFC 6962 tree over sorted, domain-separated leaves) | Binds the exact source records without carrying them and without depending on export order |
+| Input feed contract | Companion `air-feed/v1` in the same package: `FeedRecord` + `FeedBatch` with its own `air-feed-merkle/v1` commitment | Makes a receipt's feed commitment recomputable by third parties; adapters swap without touching detection; the record shape stays uninterpreted |
 | Closed vocabularies | `class`, `disposition`, `origin`, `coverage`, `human_interventions.kind` are closed; producer data goes in namespaced `extensions` the core validator ignores | Validators can check enums; extensions never change core validation results |
 | Versioning | Exact `schema_version`; additive within a version; breaking field or meaning changes require a new version | Conforming validators dispatch on the declared version |
 | Canonical schema `$id` | `https://raw.githubusercontent.com/nv1ruz/agent-intake-receipt/v1.0.0/schema/agent-intake-receipt.v1.0.schema.json` | Tag-pinned raw URL: dereferenceable without owning a domain, immutable because the tag never moves; a hosted URL can replace it with a new schema version |
@@ -64,6 +65,7 @@ it is not decided. The normative contract reference lives in
 | Vendor-prefixed contract name (`nv1-intake-receipt`) | Bakes a vendor into every `schema_version`; the vendor belongs in the npm scope and host URL |
 | Numeric confidence per claim instead of a ladder | A threshold means nothing the validator can check; the ladder is enforced field by field |
 | Carrying source records inside the receipt | Duplicates private content and grows unbounded; feed commitments bind the exact records without carrying them |
+| Leaving the record shape to each producer | Every producer re-invents normalization and the feed commitment can only be verified by the producer that chose the shape |
 | A single `valid` boolean for integrity | Content equality, signature validity, and signer trust are three different states; collapsing them hides which one failed |
 | Trusting `JSON.parse` for duplicate members | It silently collapses duplicate keys and would accept a tampered payload |
 | Priority, estimates, sprint, assignee, solution, due date as fields | They are host decisions, not observed facts; including them would make a second, conflicting tracker |
@@ -88,6 +90,9 @@ it is not decided. The normative contract reference lives in
    schema `const`, `src/schema.ts`
 8. `claim_level` is only allowed with `disposition: candidate`. —
    `semantic.claim_level_unsupported`, conformance vectors
+9. Feed batches conform to `air-feed/v1`, their commitment recomputes from
+   `records`, and records carry no claim, class, or judgment. —
+   `tests/feed_document.spec.ts`
 
 ## Accepted risks
 

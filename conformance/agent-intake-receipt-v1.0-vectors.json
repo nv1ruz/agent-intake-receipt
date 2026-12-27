@@ -1,7 +1,7 @@
 {
   "vector_version": "1",
   "contract": "agent-intake-receipt/v1.0",
-  "description": "Cross-language conformance vectors for Agent Intake Receipt v1.0: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.",
+  "description": "Cross-language conformance vectors for Agent Intake Receipt v1.0 and AIR Feed v1: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.",
   "test_signing_key": {
     "note": "Test material for these vectors. Never use this key for production receipts.",
     "key_id": "air-test-key-1",
@@ -4607,6 +4607,15 @@
       "records": [],
       "record_count": 0,
       "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "air_feed_vectors": [
+    {
+      "name": "discord-soporte-2026-03-09",
+      "fixture": "fixtures/feed-discord-2026-03-09.json",
+      "feed_id": "discord-soporte-2026-03-09",
+      "record_count": 2,
+      "root": "5857e2211e2348718b82d8c602c5e113aa7a50a41254c41c3cecd79f45ae0a48"
     }
   ]
 }

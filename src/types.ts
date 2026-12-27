@@ -390,3 +390,62 @@ export type AgentIntakeReceiptValidationResult =
       issues_truncated: boolean;
       issues: readonly AgentIntakeReceiptValidationIssue[];
     };
+
+export const AIR_FEED_SCHEMA_VERSION = 'air-feed/v1';
+export const AIR_FEED_SCHEMA_ID =
+  'https://raw.githubusercontent.com/nv1ruz/agent-intake-receipt/v1.1.0/schema/air-feed.v1.schema.json';
+
+export interface AirFeedRecordLinks {
+  reply_to?: string;
+  thread?: string;
+}
+
+export interface AirFeedRecord {
+  id: string;
+  /** Reference to this exact record in its origin. */
+  source: AgentIntakeExternalReference;
+  /** Channel, thread, mailbox or stream the record lives in. */
+  container?: AgentIntakeExternalReference;
+  author?: {
+    type: AgentIntakeActor['type'];
+    id: string;
+    display_name?: string;
+    metadata?: Record<string, unknown>;
+  };
+  occurred_at: string;
+  text: string;
+  kind?: string;
+  links?: AirFeedRecordLinks;
+  refs?: AgentIntakeExternalReference[];
+  digest?: AgentIntakeDigest;
+  metadata?: Record<string, unknown>;
+}
+
+export interface AirFeedWindow {
+  from: string;
+  to: string;
+}
+
+export interface AirFeedScope {
+  project?: AgentIntakeExternalReference;
+  note?: string;
+  metadata?: Record<string, unknown>;
+}
+
+export interface AirFeedCommitment {
+  algorithm: 'sha256';
+  root: string;
+  construction?: 'air-feed-merkle/v1';
+}
+
+export interface AirFeedDocument {
+  schema_version: typeof AIR_FEED_SCHEMA_VERSION;
+  feed_id: string;
+  source: AgentIntakeExternalReference;
+  scope?: AirFeedScope;
+  window: AirFeedWindow;
+  records: AirFeedRecord[];
+  record_count: number;
+  commitment: AirFeedCommitment;
+  metadata?: Record<string, unknown>;
+}

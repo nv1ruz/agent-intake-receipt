@@ -224,7 +224,9 @@ signatures without that hash are invalid.
 ## Feed commitments (`air-feed-merkle/v1`)
 
 `lineage.feed_commitments[]` binds the exact source records a receipt was
-produced from without carrying them. For records `r_1 … r_n`, each JSON:
+produced from without carrying them. The record shape is the companion
+contract [AIR Feed v1](FEED.md), which uses this same construction. For
+records `r_1 … r_n`, each JSON:
 
 1. `leaf_i = SHA-256(0x00 || UTF-8(RFC 8785 canonical JSON of r_i))`
 2. Sort the leaves ascending by byte value. Duplicates are kept, so the root

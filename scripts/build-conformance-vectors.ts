@@ -18,7 +18,11 @@ import {
   hashAgentIntakeReceiptContent,
   highestSupportedAgentIntakeClaimLevel,
   validateAgentIntakeReceipt,
+  validateAirFeedDocument,
+  verifyAirFeedCommitment,
   withAgentIntakeReceiptContentHash,
+  type AirFeedDocument,
+  type AirFeedRecord,
   type AgentIntakeReceipt,
 } from '../src/index.ts';
 
@@ -155,6 +159,59 @@ const feedVectors = [
   { name: 'empty_feed', records: [], record_count: 0, root: await computeAgentIntakeFeedCommitmentRoot([]) },
 ];
 
+// ---------------------------------------------------------------- feed document
+const feedRecords: AirFeedRecord[] = [
+  {
+    id: 'm1',
+    source: {
+      system: 'discord',
+      type: 'message',
+      id: '1180000000000000001',
+      uri: 'https://discord.com/channels/1000/2000/1180000000000000001',
+    },
+    container: { system: 'discord', type: 'channel', id: 'soporte' },
+    author: { type: 'human', id: 'discord:4711' },
+    occurred_at: '2026-03-09T14:31:00Z',
+    kind: 'message',
+    text: 'cuando exporto el reporte semanal a PDF me sale sin fechas',
+  },
+  {
+    id: 'm2',
+    source: {
+      system: 'discord',
+      type: 'message',
+      id: '1180000000000000002',
+      uri: 'https://discord.com/channels/1000/2000/1180000000000000002',
+    },
+    container: { system: 'discord', type: 'channel', id: 'soporte' },
+    author: { type: 'human', id: 'discord:5522' },
+    occurred_at: '2026-03-09T15:02:00Z',
+    kind: 'message',
+    links: { reply_to: 'm1' },
+    text: 'me pasa lo mismo con el de marzo',
+  },
+];
+const feedRoot = await computeAgentIntakeFeedCommitmentRoot(feedRecords);
+const feedDocument: AirFeedDocument = {
+  schema_version: 'air-feed/v1',
+  feed_id: 'discord-soporte-2026-03-09',
+  source: { system: 'discord', type: 'channel', id: 'soporte' },
+  scope: { project: { system: 'git', type: 'repository', id: 'nv1-ai' } },
+  window: { from: '2026-03-09T00:00:00Z', to: '2026-03-10T00:00:00Z' },
+  records: feedRecords,
+  record_count: feedRecords.length,
+  commitment: { algorithm: 'sha256', root: feedRoot, construction: 'air-feed-merkle/v1' },
+};
+const feedValidation = validateAirFeedDocument(feedDocument);
+if (!feedValidation.ok) {
+  console.error('feed fixture failed validation:', feedValidation.issues);
+  throw new Error('feed fixture is not valid');
+}
+if (!(await verifyAirFeedCommitment(feedDocument))) {
+  throw new Error('feed fixture commitment does not verify');
+}
+writeJson('fixtures/feed-discord-2026-03-09.json', feedDocument);
+
 // ---------------------------------------------------------------- validation vectors
 const mutated = (name: string, base: AgentIntakeReceipt, mutate: (receipt: any) => void) => {
   const receipt = clone(base) as any;
@@ -262,7 +319,7 @@ writeJson('conformance/agent-intake-receipt-v1.0-vectors.json', {
   vector_version: '1',
   contract: 'agent-intake-receipt/v1.0',
   description:
-    'Cross-language conformance vectors for Agent Intake Receipt v1.0: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.',
+    'Cross-language conformance vectors for Agent Intake Receipt v1.0 and AIR Feed v1: RFC 8785 canonicalization, duplicate-member rejection, content hashes, Ed25519 signature payloads, validation results, and air-feed-merkle/v1 roots.',
   test_signing_key: {
     note: 'Test material for these vectors. Never use this key for production receipts.',
     key_id: testKey.key_id,
@@ -275,6 +332,15 @@ writeJson('conformance/agent-intake-receipt-v1.0-vectors.json', {
   signature_vectors: signatureVectors,
   validation_vectors: validationVectors,
   feed_commitment_vectors: feedVectors,
+  air_feed_vectors: [
+    {
+      name: 'discord-soporte-2026-03-09',
+      fixture: 'fixtures/feed-discord-2026-03-09.json',
+      feed_id: 'discord-soporte-2026-03-09',
+      record_count: feedRecords.length,
+      root: feedRoot,
+    },
+  ],
 });
 
 console.log('vectors written');

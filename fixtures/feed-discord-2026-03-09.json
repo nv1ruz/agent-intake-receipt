@@ -1,0 +1,73 @@
+{
+  "schema_version": "air-feed/v1",
+  "feed_id": "discord-soporte-2026-03-09",
+  "source": {
+    "system": "discord",
+    "type": "channel",
+    "id": "soporte"
+  },
+  "scope": {
+    "project": {
+      "system": "git",
+      "type": "repository",
+      "id": "nv1-ai"
+    }
+  },
+  "window": {
+    "from": "2026-03-09T00:00:00Z",
+    "to": "2026-03-10T00:00:00Z"
+  },
+  "records": [
+    {
+      "id": "m1",
+      "source": {
+        "system": "discord",
+        "type": "message",
+        "id": "1180000000000000001",
+        "uri": "https://discord.com/channels/1000/2000/1180000000000000001"
+      },
+      "container": {
+        "system": "discord",
+        "type": "channel",
+        "id": "soporte"
+      },
+      "author": {
+        "type": "human",
+        "id": "discord:4711"
+      },
+      "occurred_at": "2026-03-09T14:31:00Z",
+      "kind": "message",
+      "text": "cuando exporto el reporte semanal a PDF me sale sin fechas"
+    },
+    {
+      "id": "m2",
+      "source": {
+        "system": "discord",
+        "type": "message",
+        "id": "1180000000000000002",
+        "uri": "https://discord.com/channels/1000/2000/1180000000000000002"
+      },
+      "container": {
+        "system": "discord",
+        "type": "channel",
+        "id": "soporte"
+      },
+      "author": {
+        "type": "human",
+        "id": "discord:5522"
+      },
+      "occurred_at": "2026-03-09T15:02:00Z",
+      "kind": "message",
+      "links": {
+        "reply_to": "m1"
+      },
+      "text": "me pasa lo mismo con el de marzo"
+    }
+  ],
+  "record_count": 2,
+  "commitment": {
+    "algorithm": "sha256",
+    "root": "5857e2211e2348718b82d8c602c5e113aa7a50a41254c41c3cecd79f45ae0a48",
+    "construction": "air-feed-merkle/v1"
+  }
+}

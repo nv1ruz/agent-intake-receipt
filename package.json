@@ -1,6 +1,6 @@
 {
   "name": "@nv1ruz/agent-intake-receipt",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "homepage": "https://github.com/nv1ruz/agent-intake-receipt#readme",
   "repository": {
     "type": "git",
@@ -39,7 +39,12 @@
     },
     "./schema": "./schema/agent-intake-receipt.v1.0.schema.json",
     "./fixtures/*": "./fixtures/*",
-    "./conformance/*": "./conformance/*"
+    "./conformance/*": "./conformance/*",
+    "./feed": {
+      "types": "./dist/src/feed_document.d.ts",
+      "import": "./dist/src/feed_document.js"
+    },
+    "./feed/schema": "./schema/air-feed.v1.schema.json"
   },
   "scripts": {
     "build": "tsc --project tsconfig.build.json",

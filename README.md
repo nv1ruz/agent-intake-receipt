@@ -34,7 +34,8 @@ Expect `validation: ok (agent-intake-receipt/v1.0)`,
 
 | I want | Go to |
 | --- | --- |
-| Contract fields, claim levels, validation issues, signature, verifier | [Reference](docs/REFERENCE.md) |
+| Contract fields, claim levels, validation issues, signature, verifier | [AIR reference](docs/REFERENCE.md) |
+| Producer input batches (`air-feed/v1`): record fields, commitment | [Feed reference](docs/FEED.md) |
 | Decisions, discarded alternatives, invariants | [Design](docs/DESIGN.md) |
 | Rules for changing the code or verifying a change | [Operation](AGENTS.md) |
 | What changed in each release | [Changelog](CHANGELOG.md) |

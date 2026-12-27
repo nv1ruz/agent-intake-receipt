@@ -2,6 +2,22 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version: SemVer.
 
+## [1.1.0] — 2026-12-27
+
+### Added
+
+- Companion input contract `air-feed/v1`: normalized source records
+  (`FeedRecord`) in a committed batch (`FeedBatch`) with an
+  `air-feed-merkle/v1` root — `schema/air-feed.v1.schema.json`, reference in
+  `docs/FEED.md`.
+- SDK: `validateAirFeedDocument`, `validateAirFeedRecord`,
+  `parseAirFeedDocument`, `parseAirFeedRecord`, `verifyAirFeedCommitment`,
+  `AirFeedValidationError`; package exports `./feed` and `./feed/schema`.
+- Fixture `fixtures/feed-discord-2026-03-09.json` and `air_feed_vectors` in the
+  conformance vectors.
+
+No change to the AIR v1.0 receipt contract or its validators.
+
 ## [1.0.1] — 2026-12-27
 
 ### Changed
@@ -27,5 +43,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version: SemVe
 - Reference (`docs/REFERENCE.md`), design record (`docs/DESIGN.md`) and
   operations rules (`AGENTS.md`).
 
+[1.1.0]: https://github.com/nv1ruz/agent-intake-receipt/tree/v1.1.0
 [1.0.1]: https://github.com/nv1ruz/agent-intake-receipt/tree/v1.0.1
 [1.0.0]: https://github.com/nv1ruz/agent-intake-receipt/tree/v1.0.0
