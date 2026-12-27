@@ -47,7 +47,12 @@ npm run typecheck && npm test && npm run build
 ```
 
 `npm test` runs the conformance vectors, the vocabulary guard, and the docs
-link checker. The signed-fixture command in `README.md` must exit 0.
+link checker. The CLI smoke check exits 0:
+
+```bash
+node dist/src/bin.js fixtures/discord-report.signed.json \
+  --key "$(node -e "process.stdout.write(require('./conformance/agent-intake-receipt-test-key.v1.0.json').public_key_base64url)")" --strict
+```
 
 ## At the end
 

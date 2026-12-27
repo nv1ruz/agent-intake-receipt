@@ -12,16 +12,17 @@ turn raw signals (chats, logs, traces) into candidate work items.
 ## Install
 
 ```bash
-npm install && npm run build
+npm install @nv1ruz/agent-intake-receipt
 ```
 
-Installs the pinned dependencies and builds the SDK and the `air-verify` CLI
-into `dist/`. It writes nothing outside the repository and is idempotent.
+Adds the SDK and the `air-verify` CLI to the current project. To work on the
+source instead, clone the repository and run `npm ci && npm run build`; the CLI
+is then `dist/src/bin.js`.
 
 ## Minimal use
 
 ```bash
-node dist/src/bin.js fixtures/discord-report.signed.json \
+npx air-verify node_modules/@nv1ruz/agent-intake-receipt/fixtures/discord-report.signed.json \
   --key 35A_mnfZXYN9K8RT6yM4Ll1pICX5f18MGsD5HCcUG4w --strict
 ```
 

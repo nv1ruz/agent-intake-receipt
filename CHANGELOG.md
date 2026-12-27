@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version: SemVer.
 
+## [1.0.1] — 2026-12-27
+
+### Changed
+
+- Entry install instructions now point to the published npm package
+  (`npm install @nv1ruz/agent-intake-receipt`) and the CLI smoke command uses
+  `npx air-verify`. No contract or SDK behavior change.
+
 ## [1.0.0] — 2026-12-26
 
 ### Added
@@ -19,4 +27,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version: SemVe
 - Reference (`docs/REFERENCE.md`), design record (`docs/DESIGN.md`) and
   operations rules (`AGENTS.md`).
 
+[1.0.1]: https://github.com/nv1ruz/agent-intake-receipt/tree/v1.0.1
 [1.0.0]: https://github.com/nv1ruz/agent-intake-receipt/tree/v1.0.0
