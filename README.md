@@ -36,6 +36,7 @@ Expect `validation: ok (agent-intake-receipt/v1.0)`,
 | Contract fields, claim levels, validation issues, signature, verifier | [Reference](docs/REFERENCE.md) |
 | Decisions, discarded alternatives, invariants | [Design](docs/DESIGN.md) |
 | Rules for changing the code or verifying a change | [Operation](AGENTS.md) |
+| What changed in each release | [Changelog](CHANGELOG.md) |
 
 ## Scope
 

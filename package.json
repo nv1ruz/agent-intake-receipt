@@ -1,6 +1,14 @@
 {
   "name": "@nv1ruz/agent-intake-receipt",
   "version": "1.0.0",
+  "homepage": "https://github.com/nv1ruz/agent-intake-receipt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nv1ruz/agent-intake-receipt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nv1ruz/agent-intake-receipt/issues"
+  },
   "description": "Account-free Agent Intake Receipt (AIR) contract (v1.0), types, deterministic validator, and offline verifier.",
   "license": "MIT",
   "type": "module",
@@ -21,7 +29,8 @@
     "fixtures",
     "conformance",
     "docs",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
@@ -48,5 +57,8 @@
     "@types/node": "^24.0.0",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
